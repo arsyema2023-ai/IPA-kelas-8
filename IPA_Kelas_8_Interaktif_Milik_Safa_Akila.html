@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">\n<meta name="description" content="HTML IPA Kelas 8 Interaktif milik Safa Akila, berisi materi, flashcard, kuis, matching game, dan simulasi ujian.">
+<title>IPA Kelas 8 Interaktif — Milik Safa Akila</title>
+<style>
+:root {
+  --bg: #0f172a;
+  --panel: rgba(15, 23, 42, .78);
+  --card: rgba(255, 255, 255, .075);
+  --card2: rgba(255, 255, 255, .11);
+  --text: #e5eefc;
+  --muted: #9fb0c8;
+  --line: rgba(255,255,255,.13);
+  --primary: #38bdf8;
+  --primary2: #22c55e;
+  --danger: #fb7185;
+  --warning: #f59e0b;
+  --shadow: rgba(0,0,0,.35);
+}
+[data-theme="light"] {
+  --bg: #f5f7fb;
+  --panel: rgba(255,255,255,.86);
+  --card: rgba(15, 23, 42, .055);
+  --card2: rgba(15, 23, 42, .09);
+  --text: #0f172a;
+  --muted: #475569;
+  --line: rgba(15, 23, 42, .14);
+  --primary: #0284c7;
+  --primary2: #16a34a;
+  --danger: #e11d48;
+  --warning: #d97706;
+  --shadow: rgba(15,23,42,.14);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(56,189,248,.23), transparent 33%),
+    radial-gradient(circle at bottom right, rgba(34,197,94,.15), transparent 35%),
+    var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+.container { max-width: 1220px; margin: 0 auto; padding: 0 18px; }
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  backdrop-filter: blur(18px);
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 18px 42px var(--shadow);
+}
+.nav {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 68px;
+}
+.brand { display: flex; align-items: center; gap: 12px; min-width: 220px; }
+.logo {
+  width: 45px; height: 45px; border-radius: 16px;
+  display: grid; place-items: center; font-size: 26px;
+  background: linear-gradient(135deg, var(--primary), var(--primary2));
+  box-shadow: 0 14px 35px rgba(56,189,248,.25);
+}
+.brand h1 { font-size: 17px; margin: 0; line-height: 1.1; }
+.brand p { margin: 3px 0 0; font-size: 11px; color: var(--muted); }
+.navlinks { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.navlinks button, .pillbtn {
+  border: 1px solid var(--line); color: var(--text); background: var(--card);
+  border-radius: 999px; padding: 10px 13px; transition: .2s ease;
+}
+.navlinks button:hover, .pillbtn:hover { transform: translateY(-1px); background: var(--card2); border-color: color-mix(in srgb, var(--primary) 65%, var(--line)); }
+.navlinks button.active { background: color-mix(in srgb, var(--primary) 18%, var(--card)); border-color: var(--primary); color: var(--text); }
+.hero { padding: 34px 0 22px; }
+.hero-card {
+  border: 1px solid var(--line); border-radius: 32px; padding: 28px;
+  background: linear-gradient(135deg, rgba(56,189,248,.14), rgba(34,197,94,.09)), var(--panel);
+  box-shadow: 0 24px 70px var(--shadow); overflow: hidden; position: relative;
+}
+.hero-card:after {
+  content:""; position:absolute; inset:auto -80px -80px auto; width:260px; height:260px; border-radius:50%;
+  background: radial-gradient(circle, rgba(56,189,248,.28), transparent 70%);
+}
+.hero-grid { display: grid; grid-template-columns: 1.5fr .75fr; gap: 24px; align-items: center; position:relative; z-index:1; }
+.kicker { display:inline-flex; align-items:center; gap:8px; border:1px solid var(--line); background:var(--card); border-radius:999px; padding:7px 10px; color:var(--primary); font-weight:700; font-size:12px; }
+.hero h2 { font-size: clamp(30px, 5vw, 56px); line-height: 1; margin: 16px 0 12px; letter-spacing: -.04em; }
+.hero p { color: var(--muted); font-size: 16px; line-height:1.7; max-width: 750px; }
+.actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:18px; }
+.primary {
+  border:0; border-radius: 16px; padding: 13px 18px; color: white; font-weight:800;
+  background: linear-gradient(135deg, var(--primary), var(--primary2));
+  box-shadow: 0 16px 32px rgba(56,189,248,.2);
+}
+.secondary {
+  border:1px solid var(--line); border-radius:16px; padding: 13px 18px; color:var(--text); background:var(--card); font-weight:750;
+}
+.stats { display:grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.stat { border:1px solid var(--line); background:var(--card); border-radius:20px; padding:16px; }
+.stat b { display:block; font-size:26px; }
+.stat span { color:var(--muted); font-size:12px; }
+.section { display:none; padding: 18px 0 40px; }
+.section.active { display:block; animation: fade .25s ease; }
+@keyframes fade { from {opacity:0; transform:translateY(8px)} to {opacity:1; transform:none} }
+.grid { display:grid; gap:16px; }
+.grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.card {
+  border:1px solid var(--line); background:var(--panel); border-radius:24px; padding:20px;
+  box-shadow: 0 12px 40px var(--shadow);
+}
+.card.soft { background: var(--card); box-shadow:none; }
+.module-card { cursor:pointer; transition:.2s ease; min-height: 185px; }
+.module-card:hover { transform: translateY(-3px); border-color: var(--primary); background: var(--card2); }
+.module-card .icon { font-size: 36px; }
+.module-card h3 { margin: 12px 0 8px; font-size:20px; }
+.module-card p { margin:0; color:var(--muted); line-height:1.55; font-size:14px; }
+.section-title { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin: 10px 0 18px; }
+.section-title h2 { margin:0; font-size: 30px; letter-spacing:-.02em; }
+.section-title p { margin: 5px 0 0; color:var(--muted); }
+.toolbar { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+.search {
+  width: min(420px, 100%); border:1px solid var(--line); border-radius:16px; padding: 12px 14px;
+  background:var(--panel); color:var(--text); outline:none;
+}
+.search:focus { border-color:var(--primary); box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 20%, transparent); }
+.topic-tabs { display:flex; gap:8px; flex-wrap:wrap; margin: 8px 0 16px; }
+.topic-tabs button { border:1px solid var(--line); background:var(--card); color:var(--text); border-radius:999px; padding:9px 12px; }
+.topic-tabs button.active { border-color:var(--primary); background: color-mix(in srgb, var(--primary) 18%, var(--card)); }
+.lesson { overflow:hidden; }
+.lesson-head { display:flex; align-items:center; justify-content:space-between; gap:12px; cursor:pointer; }
+.lesson-head h3 { margin:0; font-size:20px; }
+.lesson-head small { color:var(--muted); }
+.lesson-body { display:none; margin-top:16px; padding-top:16px; border-top:1px solid var(--line); color:var(--text); line-height:1.72; }
+.lesson.open .lesson-body { display:block; }
+.lesson-body h4 { margin: 18px 0 8px; color: var(--primary); }
+.lesson-body p { margin: 0 0 12px; }
+.lesson-body ul, .lesson-body ol { margin: 8px 0 14px; padding-left: 22px; }
+.lesson-body li { margin: 6px 0; }
+.formula, .remember, .example, .warning {
+  border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; margin: 12px 0;
+}
+.formula { background: rgba(56,189,248,.12); color: var(--text); font-weight: 900; text-align:center; font-size: 18px; letter-spacing:.01em; }
+.remember { background: rgba(34,197,94,.12); }
+.example { background: rgba(245,158,11,.12); }
+.warning { background: rgba(251,113,133,.12); }
+table { width:100%; border-collapse: separate; border-spacing:0; overflow:hidden; border-radius:16px; border:1px solid var(--line); margin: 12px 0; }
+th, td { padding: 11px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+th { background: var(--card2); color: var(--text); }
+td { color: var(--text); }
+tr:last-child td { border-bottom:0; }
+.must-list { display:flex; gap:6px; flex-wrap:wrap; margin-top:10px; }
+.tag { border:1px solid var(--line); background:var(--card); border-radius:999px; padding:5px 8px; color:var(--muted); font-size:12px; }
+.miniquiz { margin-top:16px; border:1px dashed var(--line); border-radius:18px; padding:14px; background:var(--card); }
+.option, .quiz-option, .match-item {
+  border:1px solid var(--line); border-radius:16px; background:var(--card); padding:13px; color:var(--text); transition:.15s ease;
+}
+.option:hover, .quiz-option:hover, .match-item:hover { background:var(--card2); transform:translateY(-1px); }
+.correct { border-color: var(--primary2) !important; background: color-mix(in srgb, var(--primary2) 20%, var(--card)) !important; }
+.wrong { border-color: var(--danger) !important; background: color-mix(in srgb, var(--danger) 20%, var(--card)) !important; }
+.flashcard {
+  min-height: 300px; border:1px solid var(--line); border-radius:28px; background:linear-gradient(135deg, rgba(56,189,248,.12), rgba(34,197,94,.10)), var(--panel);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:28px; cursor:pointer;
+  box-shadow: 0 24px 70px var(--shadow); transition:.2s ease;
+}
+.flashcard:hover { transform: translateY(-2px); }
+.flashcard .badge { color:var(--primary); font-weight:800; font-size:12px; }
+.flashcard h3 { font-size:28px; line-height:1.15; margin:12px 0; }
+.flashcard p { color:var(--muted); max-width: 720px; line-height:1.7; }
+.progress-wrap { height: 11px; border-radius:999px; background:var(--card); border:1px solid var(--line); overflow:hidden; }
+.progress-bar { height:100%; width:0%; background: linear-gradient(90deg, var(--primary), var(--primary2)); transition:.35s ease; }
+.quiz-box { max-width: 860px; margin:0 auto; }
+.quiz-meta { display:flex; justify-content:space-between; align-items:center; gap:10px; color:var(--muted); margin-bottom:12px; }
+.answers { display:grid; gap:10px; margin:18px 0; }
+.exam-layout { display:grid; grid-template-columns: 1fr 270px; gap:16px; align-items:start; }
+.navigator { display:grid; grid-template-columns: repeat(5, 1fr); gap:7px; }
+.navigator button { border:1px solid var(--line); border-radius:12px; background:var(--card); color:var(--text); padding:8px; }
+.navigator button.answered { background: rgba(34,197,94,.18); border-color: var(--primary2); }
+.navigator button.current { outline: 3px solid color-mix(in srgb, var(--primary) 35%, transparent); }
+.result-big { font-size:54px; margin:0; }
+.match-grid { display:grid; grid-template-columns: 1fr 1fr; gap:14px; }
+.match-col { display:grid; gap:10px; }
+.match-item.selected { border-color:var(--primary); background:color-mix(in srgb, var(--primary) 20%, var(--card)); }
+.match-item.done { opacity:.55; pointer-events:none; }
+.calc-grid { display:grid; grid-template-columns: repeat(2,1fr); gap:12px; }
+.calc-grid label { display:grid; gap:6px; color:var(--muted); }
+.calc-grid input, .calc-grid select { width:100%; border:1px solid var(--line); border-radius:14px; background:var(--card); color:var(--text); padding:11px; outline:none; }
+.footer { padding: 28px 0 44px; color:var(--muted); text-align:center; border-top:1px solid var(--line); margin-top:30px; }
+.floating {
+  position: fixed; right: 18px; bottom: 18px; z-index: 60; display:grid; gap:10px;
+}
+.floating button {
+  width:48px; height:48px; border-radius:18px; border:1px solid var(--line); color:white;
+  background: linear-gradient(135deg, var(--primary), var(--primary2)); box-shadow:0 18px 30px var(--shadow);
+}
+.hidden { display:none !important; }
+@media (max-width: 980px) {
+  .hero-grid, .exam-layout { grid-template-columns: 1fr; }
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nav { align-items:flex-start; padding:10px 0; flex-direction:column; }
+  .navlinks { justify-content:flex-start; }
+}
+@media (max-width: 640px) {
+  .container { padding: 0 12px; }
+  .hero-card { padding:20px; border-radius:24px; }
+  .grid-4, .grid-3, .grid-2, .match-grid, .calc-grid { grid-template-columns: 1fr; }
+  .section-title { display:block; }
+  .navlinks { width:100%; overflow-x:auto; flex-wrap:nowrap; padding-bottom:4px; }
+  .navlinks button { white-space:nowrap; }
+  th, td { font-size:13px; padding:9px; }
+  .flashcard h3 { font-size:23px; }
+}
+
+.owner-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid color-mix(in srgb, var(--primary) 55%, var(--line));
+  background: color-mix(in srgb, var(--primary) 15%, var(--card));
+  color: var(--text);
+  border-radius: 999px;
+  padding: 7px 11px;
+  font-weight: 850;
+  font-size: 12px;
+  letter-spacing: .01em;
+}
+.owner-card {
+  border: 1px solid color-mix(in srgb, var(--primary) 50%, var(--line));
+  background: linear-gradient(135deg, rgba(56,189,248,.16), rgba(34,197,94,.10)), var(--card);
+  border-radius: 22px;
+  padding: 16px;
+}
+.owner-name {
+  color: var(--primary);
+  font-weight: 950;
+}
+
+@media print {
+  .topbar, .floating, .actions, .toolbar, .topic-tabs, .miniquiz, #flashcards, #quiz, #exam, #games, #tools { display:none !important; }
+  body { background:white; color:#111827; }
+  .section { display:block !important; }
+  .lesson-body { display:block !important; }
+  .card, .lesson, .hero-card { box-shadow:none; border:1px solid #ddd; background:white; }
+}
+</style>
+</head>
+<body data-theme="dark">
+<header class="topbar">
+  <div class="container nav">
+    <div class="brand">
+      <div class="logo">🔬</div>
+      <div>
+        <h1>IPA Kelas 8 Interaktif</h1>
+        <p>Kisi-kisi lengkap • dibuat khusus untuk Safa Akila</p>
+      </div>
+    </div>
+
+    <div class="owner-badge" title="Pemilik file pembelajaran ini">👤 Pemilik: Safa Akila</div>
+    <nav class="navlinks" id="navlinks">
+      <button data-section="home" class="active">Beranda</button>
+      <button data-section="materi">Materi</button>
+      <button data-section="flashcards">Flashcard</button>
+      <button data-section="quiz">Kuis</button>
+      <button data-section="exam">Simulasi Ujian</button>
+      <button data-section="games">Matching</button>
+      <button data-section="tools">Alat Belajar</button>
+      <button id="themeBtn" title="Ganti tema">🌙/☀️</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="home" class="section active">
+    <div class="container hero">
+      <div class="hero-card">
+        <div class="hero-grid">
+          <div>
+            <span class="kicker">✅ Sesuai kisi-kisi IPA SMP kelas 8 • Milik Safa Akila</span>
+            <h2>Belajar IPA jadi lebih mudah, lengkap, dan bisa latihan ujian.</h2>
+            <p>Materi ini dibuat khusus untuk <b class="owner-name">Safa Akila</b> sebagai media belajar IPA SMP kelas 8: bahasanya sederhana, ada rumus penting, cara hafal, contoh soal, flashcard, kuis, matching game, kalkulator rumus, dan simulasi ujian seperti soal sekolah pada umumnya.</p>
+            <div class="actions">
+              <button class="primary" onclick="showSection('materi')">Mulai baca materi</button>
+              <button class="secondary" onclick="showSection('exam')">Coba simulasi ujian</button>
+              <button class="secondary" onclick="window.print()">Cetak / simpan PDF</button>
+            </div>
+            <div class="owner-card" style="margin-top:18px; max-width:620px">
+              <b>👤 Pemilik khusus file:</b> <span class="owner-name">Safa Akila</span><br>
+              <span style="color:var(--muted)">File HTML interaktif ini dipersonalisasi sebagai media belajar IPA Kelas 8 untuk Safa Akila.</span>
+            </div>
+
+          </div>
+          <div class="stats">
+            <div class="stat"><b id="statModules">4</b><span>Bab besar</span></div>
+            <div class="stat"><b id="statSections">0</b><span>Submateri</span></div>
+            <div class="stat"><b id="statQuestions">0</b><span>Soal latihan</span></div>
+            <div class="stat"><b id="statCards">0</b><span>Flashcard</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="section-title">
+        <div>
+          <h2>Peta Materi</h2>
+          <p>Pilih bab untuk langsung membuka materi yang ingin dipelajari.</p>
+        </div>
+      </div>
+      <div id="moduleCards" class="grid grid-4"></div>
+      <div class="card" style="margin-top:16px">
+        <h3>Strategi belajar cepat sebelum ujian</h3>
+        <ol>
+          <li>Baca semua kotak <b>Materi Wajib</b> terlebih dahulu.</li>
+          <li>Hafalkan rumus: periode, frekuensi, cepat rambat gelombang, cermin, perbesaran, dan neutron.</li>
+          <li>Kerjakan kuis klasik sampai nilai minimal 80%.</li>
+          <li>Gunakan simulasi ujian 30 soal untuk melatih waktu.</li>
+          <li>Ulangi topik yang salah lewat fitur review hasil ujian.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="materi" class="section">
+    <div class="container">
+      <div class="section-title">
+        <div>
+          <h2>Materi Lengkap</h2>
+          <p>Semua materi wajib dari kisi-kisi, ditulis dengan bahasa sederhana.</p>
+        </div>
+        <div class="toolbar">
+          <input class="search" id="searchInput" placeholder="Cari materi: miopi, getaran, atom, gempa..." />
+          <button class="pillbtn" onclick="expandAll()">Buka semua</button>
+          <button class="pillbtn" onclick="collapseAll()">Tutup semua</button>
+        </div>
+      </div>
+      <div id="topicTabs" class="topic-tabs"></div>
+      <div class="progress-wrap" title="Progress baca">
+        <div id="readProgress" class="progress-bar"></div>
+      </div>
+      <p style="color:var(--muted); margin-top:8px">Progress baca: <span id="readText">0%</span></p>
+      <div id="lessons" class="grid"></div>
+    </div>
+  </section>
+
+  <section id="flashcards" class="section">
+    <div class="container">
+      <div class="section-title">
+        <div><h2>Flashcard Hafalan</h2><p>Klik kartu untuk melihat jawaban. Cocok untuk hafalan cepat.</p></div>
+        <div class="toolbar">
+          <button class="pillbtn" onclick="prevCard()">← Sebelumnya</button>
+          <button class="pillbtn" onclick="nextCard()">Selanjutnya →</button>
+          <button class="pillbtn" onclick="shuffleCards()">Acak</button>
+        </div>
+      </div>
+      <div id="flashcard" class="flashcard" onclick="flipCard()"></div>
+      <div style="margin-top:14px" class="progress-wrap"><div id="cardProgress" class="progress-bar"></div></div>
+      <p style="color:var(--muted); text-align:center"><span id="cardCounter">1/1</span></p>
+    </div>
+  </section>
+
+  <section id="quiz" class="section">
+    <div class="container">
+      <div class="section-title">
+        <div><h2>Kuis Klasik</h2><p>Latihan soal satu per satu dengan pembahasan langsung.</p></div>
+        <div class="toolbar">
+          <select id="quizTopic" class="search" style="width:230px" onchange="resetQuiz()"></select>
+          <button class="pillbtn" onclick="resetQuiz()">Ulangi</button>
+        </div>
+      </div>
+      <div class="quiz-box card">
+        <div class="quiz-meta">
+          <span id="quizNumber">Soal 1</span>
+          <span>Skor: <b id="quizScore">0</b></span>
+        </div>
+        <div class="progress-wrap"><div id="quizProgress" class="progress-bar"></div></div>
+        <h3 id="quizQ"></h3>
+        <div id="quizOptions" class="answers"></div>
+        <div id="quizExplain" class="remember hidden"></div>
+        <div class="actions">
+          <button class="primary hidden" id="nextQuizBtn" onclick="nextQuiz()">Lanjut</button>
+          <button class="secondary" onclick="speakCurrentQuestion()">Bacakan soal</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="exam" class="section">
+    <div class="container">
+      <div class="section-title">
+        <div><h2>Simulasi Ujian IPA Kelas 8</h2><p>30 soal acak seperti ujian sekolah. Ada timer, navigator, nilai, dan pembahasan.</p></div>
+        <div class="toolbar">
+          <button class="primary" onclick="startExam()">Mulai / Ulangi Ujian</button>
+        </div>
+      </div>
+      <div id="examIntro" class="card">
+        <h3>Aturan simulasi</h3>
+        <ul>
+          <li>Jumlah soal: <b>30 soal pilihan ganda</b>.</li>
+          <li>Waktu: <b>30 menit</b>.</li>
+          <li>Soal diacak dari bank soal materi kisi-kisi.</li>
+          <li>Setelah selesai, kamu akan mendapat nilai dan review jawaban.</li>
+        </ul>
+      </div>
+      <div id="examActive" class="exam-layout hidden">
+        <div class="card">
+          <div class="quiz-meta">
+            <span id="examCounter">Soal 1/30</span>
+            <span>Waktu: <b id="examTimer">30:00</b></span>
+          </div>
+          <div class="progress-wrap"><div id="examTimeBar" class="progress-bar" style="width:100%"></div></div>
+          <p class="tag" id="examTopic"></p>
+          <h3 id="examQ"></h3>
+          <div id="examOptions" class="answers"></div>
+          <div class="actions">
+            <button class="secondary" onclick="prevExam()">← Sebelumnya</button>
+            <button class="secondary" onclick="nextExam()">Selanjutnya →</button>
+            <button class="primary" onclick="finishExam()">Selesai & Nilai</button>
+          </div>
+        </div>
+        <aside class="card">
+          <h3>Navigator Soal</h3>
+          <div id="examNav" class="navigator"></div>
+          <div class="warning"><b>Tips:</b> jawab dulu yang mudah. Soal sulit bisa dilewati lalu kembali lagi.</div>
+        </aside>
+      </div>
+      <div id="examResult" class="hidden"></div>
+    </div>
+  </section>
+
+  <section id="games" class="section">
+    <div class="container">
+      <div class="section-title">
+        <div><h2>Matching Game</h2><p>Pasangkan istilah dengan arti yang benar.</p></div>
+        <button class="pillbtn" onclick="initMatching()">Acak ulang</button>
+      </div>
+      <div class="card">
+        <div class="quiz-meta"><span>Klik satu istilah lalu klik pasangannya.</span><span>Skor: <b id="matchScore">0</b></span></div>
+        <div class="match-grid">
+          <div><h3>Istilah</h3><div id="matchLeft" class="match-col"></div></div>
+          <div><h3>Arti</h3><div id="matchRight" class="match-col"></div></div>
+        </div>
+        <div id="matchFeedback" class="remember hidden"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tools" class="section">
+    <div class="container">
+      <div class="section-title">
+        <div><h2>Alat Belajar</h2><p>Kalkulator rumus, catatan, dan text-to-speech.</p></div>
+      </div>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Kalkulator Rumus Cepat</h3>
+          <div class="calc-grid">
+            <label>Jenis rumus
+              <select id="calcType" onchange="updateCalcLabels()">
+                <option value="freq">Frekuensi: f = n/t</option>
+                <option value="period">Periode: T = t/n</option>
+                <option value="wave">Gelombang: v = λ×f</option>
+                <option value="neutron">Neutron = massa - nomor atom</option>
+              </select>
+            </label>
+            <label id="calcLabel1">Jumlah getaran (n)
+              <input id="calcA" type="number" step="any" placeholder="misal 20">
+            </label>
+            <label id="calcLabel2">Waktu (t)
+              <input id="calcB" type="number" step="any" placeholder="misal 10">
+            </label>
+          </div>
+          <div class="actions">
+            <button class="primary" onclick="calculate()">Hitung</button>
+            <button class="secondary" onclick="clearCalc()">Bersihkan</button>
+          </div>
+          <div id="calcResult" class="example hidden"></div>
+        </div>
+        <div class="card">
+          <h3>Text to Speech</h3>
+          <p style="color:var(--muted)">Tempel materi atau soal, lalu klik bacakan. Fitur ini mengikuti suara browser/perangkat.</p>
+          <textarea id="ttsText" class="search" style="width:100%; min-height:140px; border-radius:18px" placeholder="Tempel teks di sini..."></textarea>
+          <div class="actions">
+            <button class="primary" onclick="speakText()">Bacakan</button>
+            <button class="secondary" onclick="stopSpeak()">Berhenti</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Catatan Belajar Lokal</h3>
+          <p style="color:var(--muted)">Catatan tersimpan di browser perangkat ini.</p>
+          <textarea id="noteArea" class="search" style="width:100%; min-height:160px; border-radius:18px" placeholder="Tulis catatan hafalanmu..."></textarea>
+          <div class="actions">
+            <button class="primary" onclick="saveNote()">Simpan catatan</button>
+            <button class="secondary" onclick="clearNote()">Hapus catatan</button>
+          </div>
+          <div id="noteStatus" class="remember hidden"></div>
+        </div>
+        <div class="card">
+          <h3>Checklist Materi Wajib</h3>
+          <div id="checklist"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="floating">
+  <button title="Ke atas" onclick="scrollTo({top:0, behavior:'smooth'})">↑</button>
+  <button title="Cetak PDF" onclick="window.print()">⎙</button>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <b>IPA Kelas 8 Interaktif — Milik Safa Akila</b>
+    <p>Materi ringkas-lengkap untuk belajar mandiri. File ini dibuat khusus untuk Safa Akila. Gunakan bersama buku paket, catatan guru, dan latihan sekolah.</p>
+  </div>
+</footer>
+
+<script>
+const DATA = {"modules": [{"id": "fisika", "title": "Getaran, Gelombang, Bunyi", "icon": "〰️", "color": "blue", "summary": "Memahami getaran, periode, frekuensi, gelombang, nada, dan pendengaran pada hewan.", "sections": [{"id": "getaran", "title": "Getaran", "must": ["Definisi getaran", "Simpangan dan amplitudo", "Satu getaran penuh", "Contoh sehari-hari"], "body": "\n<p><b>Getaran</b> adalah gerak bolak-balik secara teratur melalui titik keseimbangan.</p>\n<p>Contoh: ayunan yang bergerak maju-mundur, senar gitar yang dipetik, penggaris plastik yang ditekan lalu dilepas, dan bandul jam.</p>\n<div class=\"remember\"><b>Cara hafal:</b> getaran = bolak-balik. Amplitudo = simpangan paling jauh dari titik tengah.</div>\n<h4>Istilah penting</h4>\n<ul>\n<li><b>Titik keseimbangan</b>: posisi tengah ketika benda diam.</li>\n<li><b>Simpangan</b>: jarak benda dari titik keseimbangan.</li>\n<li><b>Amplitudo</b>: simpangan terbesar.</li>\n<li><b>Satu getaran penuh</b>: gerak yang kembali ke posisi awal dengan arah gerak yang sama.</li>\n</ul>\n<p>Contoh bandul: jika bandul bergerak dari A → B → C → B → A, maka itu adalah <b>1 getaran penuh</b>.</p>\n", "mini_quiz": {"q": "Gerak bolak-balik secara teratur melalui titik keseimbangan disebut ...", "options": ["Gelombang", "Getaran", "Nada", "Pemantulan"], "answer": 1, "explain": "Getaran adalah gerak bolak-balik melalui titik keseimbangan."}}, {"id": "periode-frekuensi", "title": "Periode dan Frekuensi", "must": ["Rumus periode", "Rumus frekuensi", "Hubungan T dan f", "Latihan hitungan sederhana"], "body": "\n<p><b>Periode</b> adalah waktu yang dibutuhkan untuk melakukan 1 getaran. Simbolnya <b>T</b>, satuannya detik/sekon.</p>\n<div class=\"formula\">T = t / n</div>\n<p><b>Frekuensi</b> adalah banyaknya getaran dalam 1 detik. Simbolnya <b>f</b>, satuannya Hertz atau Hz.</p>\n<div class=\"formula\">f = n / t</div>\n<p>Hubungan periode dan frekuensi:</p>\n<div class=\"formula\">f = 1 / T &nbsp;&nbsp; dan &nbsp;&nbsp; T = 1 / f</div>\n<div class=\"example\"><b>Contoh:</b> Sebuah bandul bergetar 20 kali dalam 10 detik. Frekuensi = 20/10 = 2 Hz. Periode = 10/20 = 0,5 detik.</div>\n<div class=\"remember\"><b>Cara hafal:</b> frekuensi = jumlah getaran tiap detik. Periode = waktu untuk 1 getaran. Jika frekuensi besar, periode kecil.</div>\n", "mini_quiz": {"q": "Sebuah benda bergetar 40 kali dalam 20 detik. Frekuensinya adalah ...", "options": ["0,5 Hz", "2 Hz", "20 Hz", "40 Hz"], "answer": 1, "explain": "f = n/t = 40/20 = 2 Hz."}}, {"id": "gelombang", "title": "Gelombang", "must": ["Definisi gelombang", "Gelombang transversal", "Gelombang longitudinal", "Rumus cepat rambat gelombang"], "body": "\n<p><b>Gelombang</b> adalah getaran yang merambat. Gelombang membawa energi, tetapi tidak selalu membawa materi.</p>\n<h4>1. Gelombang transversal</h4>\n<p>Arah getar tegak lurus terhadap arah rambat. Contoh: gelombang pada tali, gelombang air, cahaya.</p>\n<ul>\n<li><b>Puncak</b>: bagian paling atas.</li>\n<li><b>Lembah</b>: bagian paling bawah.</li>\n<li><b>Panjang gelombang (λ)</b>: jarak satu puncak ke puncak berikutnya.</li>\n</ul>\n<h4>2. Gelombang longitudinal</h4>\n<p>Arah getar sejajar dengan arah rambat. Contoh: bunyi dan slinki/pegas.</p>\n<ul>\n<li><b>Rapatan</b>: bagian partikel yang rapat.</li>\n<li><b>Renggangan</b>: bagian partikel yang renggang.</li>\n</ul>\n<div class=\"formula\">v = λ × f</div>\n<p>Keterangan: v = cepat rambat gelombang, λ = panjang gelombang, f = frekuensi.</p>\n<div class=\"example\"><b>Contoh:</b> panjang gelombang 2 m, frekuensi 5 Hz. Maka v = 2 × 5 = 10 m/s.</div>\n", "mini_quiz": {"q": "Gelombang bunyi termasuk gelombang ...", "options": ["Transversal", "Longitudinal", "Cahaya", "Elektromagnetik"], "answer": 1, "explain": "Bunyi adalah gelombang longitudinal karena arah getarnya sejajar arah rambat."}}, {"id": "nada-bunyi", "title": "Bunyi dan Nada", "must": ["Bunyi sebagai gelombang longitudinal", "Nada", "Frekuensi menentukan tinggi nada", "Amplitudo menentukan kuat bunyi"], "body": "\n<p><b>Bunyi</b> adalah gelombang longitudinal yang berasal dari benda bergetar.</p>\n<p>Syarat bunyi terdengar: ada sumber bunyi, ada medium perambatan, dan ada pendengar.</p>\n<p>Bunyi tidak dapat merambat di ruang hampa karena tidak ada partikel yang menghantarkan getaran.</p>\n<h4>Nada</h4>\n<p><b>Nada</b> adalah bunyi yang frekuensinya teratur. Contohnya bunyi piano, gitar, dan seruling.</p>\n<p><b>Desah</b> adalah bunyi yang frekuensinya tidak teratur. Contohnya bunyi angin, batuk, dan benda jatuh.</p>\n<ul>\n<li>Frekuensi tinggi → nada tinggi.</li>\n<li>Frekuensi rendah → nada rendah.</li>\n<li>Amplitudo besar → bunyi keras.</li>\n<li>Amplitudo kecil → bunyi lemah.</li>\n</ul>\n<div class=\"remember\"><b>Cara hafal:</b> frekuensi = tinggi nada. Amplitudo = keras-lemah bunyi.</div>\n", "mini_quiz": {"q": "Kuat-lemahnya bunyi dipengaruhi oleh ...", "options": ["Amplitudo", "Warna benda", "Suhu udara saja", "Bentuk telinga"], "answer": 0, "explain": "Amplitudo besar menghasilkan bunyi lebih keras."}}, {"id": "pendengaran-hewan", "title": "Pendengaran pada Hewan", "must": ["Infrasonik", "Audiosonik", "Ultrasonik", "Ekolokasi"], "body": "\n<p>Berdasarkan frekuensinya, bunyi dibagi menjadi 3.</p>\n<table>\n<tr><th>Jenis bunyi</th><th>Frekuensi</th><th>Contoh pendengar</th></tr>\n<tr><td>Infrasonik</td><td>&lt; 20 Hz</td><td>Gajah, paus</td></tr>\n<tr><td>Audiosonik</td><td>20 Hz - 20.000 Hz</td><td>Manusia</td></tr>\n<tr><td>Ultrasonik</td><td>&gt; 20.000 Hz</td><td>Kelelawar, lumba-lumba</td></tr>\n</table>\n<h4>Ekolokasi</h4>\n<p><b>Ekolokasi</b> adalah kemampuan hewan mengetahui posisi benda dengan pantulan bunyi.</p>\n<p>Kelelawar mengeluarkan bunyi ultrasonik, bunyi mengenai benda, lalu pantulannya kembali ke kelelawar. Dari pantulan itu, kelelawar tahu letak mangsa atau penghalang.</p>\n<div class=\"remember\"><b>Cara hafal:</b> gajah = infrasonik. Kelelawar dan lumba-lumba = ultrasonik. Manusia = audiosonik.</div>\n", "mini_quiz": {"q": "Kemampuan kelelawar mengetahui benda dari pantulan bunyi disebut ...", "options": ["Akomodasi", "Ekolokasi", "Pembiasan", "Evaporasi"], "answer": 1, "explain": "Ekolokasi memakai pantulan bunyi, biasanya ultrasonik."}}]}, {"id": "optik", "title": "Cahaya, Cermin, Lensa, Mata, Alat Optik", "icon": "🔍", "color": "violet", "summary": "Memahami pemantulan cahaya, cermin cekung, sinar istimewa lensa, mata, dan alat optik.", "sections": [{"id": "pemantulan", "title": "Cahaya dan Macam Pemantulan", "must": ["Sifat cahaya", "Hukum pemantulan", "Pemantulan teratur", "Pemantulan baur"], "body": "\n<p><b>Cahaya</b> adalah gelombang elektromagnetik yang dapat dilihat mata. Cahaya merambat lurus, dapat dipantulkan, dibiaskan, menembus benda bening, dan diuraikan menjadi warna-warna.</p>\n<h4>Hukum pemantulan</h4>\n<ul>\n<li>Sinar datang, garis normal, dan sinar pantul terletak pada satu bidang.</li>\n<li>Sudut datang sama dengan sudut pantul.</li>\n</ul>\n<h4>Macam pemantulan berdasarkan bidang pantul</h4>\n<table>\n<tr><th>Jenis</th><th>Bidang pantul</th><th>Hasil</th><th>Contoh</th></tr>\n<tr><td>Pemantulan teratur</td><td>Halus dan rata</td><td>Bayangan jelas</td><td>Cermin, air tenang</td></tr>\n<tr><td>Pemantulan baur/difus</td><td>Kasar/tidak rata</td><td>Cahaya menyebar</td><td>Tembok, kertas, kayu</td></tr>\n</table>\n<div class=\"remember\"><b>Cara hafal:</b> rata = pantulan rapi. Kasar = pantulan menyebar.</div>\n", "mini_quiz": {"q": "Pemantulan pada permukaan kasar disebut ...", "options": ["Pemantulan teratur", "Pemantulan baur", "Pembiasan", "Dispersi"], "answer": 1, "explain": "Permukaan kasar menyebabkan sinar pantul menyebar ke banyak arah."}}, {"id": "cermin-cekung", "title": "Cermin Cekung: Bayangan, Jarak Bayangan, Perbesaran", "must": ["Sifat cermin cekung", "Sinar istimewa", "Rumus cermin", "Sifat bayangan berdasarkan ruang"], "body": "\n<p><b>Cermin cekung</b> adalah cermin yang permukaan pantulnya melengkung ke dalam. Cermin cekung bersifat <b>konvergen</b>, yaitu mengumpulkan cahaya.</p>\n<h4>Sinar istimewa cermin cekung</h4>\n<ol>\n<li>Sinar datang sejajar sumbu utama dipantulkan melalui titik fokus.</li>\n<li>Sinar datang melalui titik fokus dipantulkan sejajar sumbu utama.</li>\n<li>Sinar datang melalui pusat kelengkungan dipantulkan kembali ke arah semula.</li>\n</ol>\n<div class=\"formula\">1/f = 1/s + 1/s'</div>\n<div class=\"formula\">M = s' / s = h' / h</div>\n<p>Keterangan: f = fokus, s = jarak benda, s' = jarak bayangan, M = perbesaran.</p>\n<h4>Sifat bayangan cermin cekung</h4>\n<table>\n<tr><th>Letak benda</th><th>Letak bayangan</th><th>Sifat bayangan</th></tr>\n<tr><td>Ruang III</td><td>Ruang II</td><td>Nyata, terbalik, diperkecil</td></tr>\n<tr><td>Ruang II</td><td>Ruang III</td><td>Nyata, terbalik, diperbesar</td></tr>\n<tr><td>Di pusat kelengkungan</td><td>Di pusat kelengkungan</td><td>Nyata, terbalik, sama besar</td></tr>\n<tr><td>Di fokus</td><td>Tak hingga</td><td>Tidak terbentuk jelas</td></tr>\n<tr><td>Ruang I</td><td>Ruang IV / belakang cermin</td><td>Maya, tegak, diperbesar</td></tr>\n</table>\n<div class=\"example\"><b>Contoh hitung:</b> benda 30 cm di depan cermin cekung, fokus 10 cm. 1/s' = 1/10 - 1/30 = 2/30, maka s' = 15 cm. Perbesaran M = 15/30 = 0,5. Bayangan nyata, terbalik, diperkecil.</div>\n", "mini_quiz": {"q": "Cermin cekung bersifat ...", "options": ["Divergen/menyebarkan cahaya", "Konvergen/mengumpulkan cahaya", "Tidak memantulkan cahaya", "Selalu menghasilkan bayangan sama besar"], "answer": 1, "explain": "Cermin cekung mengumpulkan cahaya sehingga disebut konvergen."}}, {"id": "lensa", "title": "Sinar Istimewa pada Lensa", "must": ["Lensa cembung", "Lensa cekung", "Sinar istimewa", "Perbedaan konvergen dan divergen"], "body": "\n<h4>Lensa cembung</h4>\n<p>Lensa cembung bagian tengahnya lebih tebal daripada tepinya. Lensa ini bersifat <b>konvergen</b> atau mengumpulkan cahaya.</p>\n<p>Contoh: lup, kamera, mikroskop, kacamata untuk hipermetropi.</p>\n<h4>Sinar istimewa lensa cembung</h4>\n<ol>\n<li>Sinar sejajar sumbu utama dibiaskan melalui fokus di belakang lensa.</li>\n<li>Sinar melalui fokus di depan lensa dibiaskan sejajar sumbu utama.</li>\n<li>Sinar melalui pusat optik diteruskan lurus.</li>\n</ol>\n<h4>Lensa cekung</h4>\n<p>Lensa cekung bagian tengahnya lebih tipis daripada tepinya. Lensa ini bersifat <b>divergen</b> atau menyebarkan cahaya.</p>\n<p>Contoh: kacamata untuk miopi/rabun jauh.</p>\n<h4>Sinar istimewa lensa cekung</h4>\n<ol>\n<li>Sinar sejajar sumbu utama dibiaskan seolah-olah berasal dari fokus di depan lensa.</li>\n<li>Sinar menuju fokus di belakang lensa dibiaskan sejajar sumbu utama.</li>\n<li>Sinar melalui pusat optik diteruskan lurus.</li>\n</ol>\n<div class=\"remember\"><b>Cara hafal:</b> cembung = tebal tengah = mengumpulkan. Cekung = tipis tengah = menyebarkan.</div>\n", "mini_quiz": {"q": "Lensa yang digunakan untuk membantu penderita miopi adalah ...", "options": ["Lensa cembung", "Lensa cekung", "Cermin datar", "Cermin cekung"], "answer": 1, "explain": "Miopi/rabun jauh dibantu lensa cekung atau lensa negatif."}}, {"id": "mata", "title": "Mata: Proses Masuk Cahaya dan Gangguan Mata", "must": ["Urutan cahaya masuk mata", "Fungsi kornea, pupil, lensa, retina", "Miopi", "Hipermetropi", "Presbiopi", "Astigmatisma"], "body": "\n<p>Mata adalah alat optik alami manusia.</p>\n<h4>Urutan cahaya masuk ke mata</h4>\n<div class=\"formula\">Cahaya → kornea → pupil → lensa → retina → saraf optik → otak</div>\n<ul>\n<li><b>Kornea</b>: bagian bening paling depan, membantu membiaskan cahaya.</li>\n<li><b>Pupil</b>: lubang tempat masuk cahaya.</li>\n<li><b>Iris</b>: bagian berwarna yang mengatur besar-kecil pupil.</li>\n<li><b>Lensa mata</b>: memfokuskan cahaya ke retina.</li>\n<li><b>Retina</b>: tempat terbentuk bayangan.</li>\n<li><b>Saraf optik</b>: membawa sinyal ke otak.</li>\n</ul>\n<p>Bayangan di retina bersifat nyata, terbalik, dan diperkecil. Otak yang membuat kita melihat benda tampak tegak.</p>\n<h4>Gangguan mata</h4>\n<table>\n<tr><th>Gangguan</th><th>Masalah</th><th>Letak bayangan</th><th>Dibantu lensa</th></tr>\n<tr><td>Miopi/rabun jauh</td><td>Sulit melihat jauh</td><td>Di depan retina</td><td>Lensa cekung/minus</td></tr>\n<tr><td>Hipermetropi/rabun dekat</td><td>Sulit melihat dekat</td><td>Di belakang retina</td><td>Lensa cembung/plus</td></tr>\n<tr><td>Presbiopi</td><td>Mata tua</td><td>Akomodasi menurun</td><td>Kacamata rangkap</td></tr>\n<tr><td>Astigmatisma</td><td>Kornea/lensa tidak rata</td><td>Bayangan kabur</td><td>Lensa silindris</td></tr>\n<tr><td>Katarak</td><td>Lensa keruh</td><td>Pandangan berkabut</td><td>Operasi/penggantian lensa</td></tr>\n</table>\n<div class=\"remember\"><b>Cara hafal:</b> miopi = minus = cekung. Hipermetropi = plus = cembung.</div>\n", "mini_quiz": {"q": "Urutan cahaya masuk ke mata yang benar adalah ...", "options": ["Pupil-kornea-lensa-retina", "Kornea-pupil-lensa-retina", "Retina-lensa-pupil-kornea", "Lensa-pupil-kornea-retina"], "answer": 1, "explain": "Cahaya masuk melalui kornea, lalu pupil, lensa, dan jatuh ke retina."}}, {"id": "alat-optik", "title": "Alat Optik", "must": ["Lup", "Mikroskop", "Teropong", "Kamera", "Periskop", "Kacamata"], "body": "\n<p><b>Alat optik</b> adalah alat yang memanfaatkan lensa atau cermin untuk membantu penglihatan.</p>\n<table>\n<tr><th>Alat optik</th><th>Fungsi</th><th>Komponen utama</th></tr>\n<tr><td>Lup</td><td>Melihat benda kecil agar tampak besar</td><td>Lensa cembung</td></tr>\n<tr><td>Mikroskop</td><td>Melihat benda sangat kecil</td><td>Lensa objektif dan okuler</td></tr>\n<tr><td>Teropong</td><td>Melihat benda jauh agar tampak dekat</td><td>Susunan lensa/cermin</td></tr>\n<tr><td>Kamera</td><td>Menangkap gambar</td><td>Lensa, diafragma, sensor/film</td></tr>\n<tr><td>Periskop</td><td>Melihat benda yang terhalang</td><td>Dua cermin datar/prisma</td></tr>\n<tr><td>Kacamata</td><td>Membantu gangguan mata</td><td>Lensa cekung/cembung/silindris</td></tr>\n</table>\n<div class=\"example\"><b>Perbandingan kamera dan mata:</b> lensa kamera mirip lensa mata, diafragma mirip iris, sensor/film mirip retina.</div>\n", "mini_quiz": {"q": "Alat optik sederhana yang memakai satu lensa cembung untuk memperbesar benda kecil adalah ...", "options": ["Lup", "Periskop", "Spion", "Kamera lubang jarum"], "answer": 0, "explain": "Lup/kaca pembesar menggunakan lensa cembung."}}]}, {"id": "kimia", "title": "Unsur, Atom, Molekul, Senyawa, Campuran", "icon": "⚗️", "color": "green", "summary": "Memahami unsur, senyawa, atom, molekul senyawa, dan cara memisahkan campuran.", "sections": [{"id": "unsur", "title": "Unsur dan Molekul Unsur", "must": ["Pengertian unsur", "Unsur logam, nonlogam, semilogam", "Molekul unsur", "Menghitung jumlah atom"], "body": "\n<p><b>Unsur</b> adalah zat tunggal yang tidak dapat diuraikan lagi menjadi zat yang lebih sederhana dengan reaksi kimia biasa.</p>\n<p>Contoh unsur: oksigen (O), hidrogen (H), karbon (C), besi (Fe), emas (Au), tembaga (Cu), perak (Ag).</p>\n<h4>Jenis unsur</h4>\n<ul>\n<li><b>Logam</b>: mengilap, kuat, menghantarkan panas/listrik. Contoh: Fe, Cu, Al, Au.</li>\n<li><b>Nonlogam</b>: umumnya tidak mengilap dan kurang menghantarkan listrik. Contoh: O, H, C, N, S.</li>\n<li><b>Semilogam/metaloid</b>: sifat di antara logam dan nonlogam. Contoh: silikon, boron.</li>\n</ul>\n<h4>Molekul unsur</h4>\n<p><b>Molekul unsur</b> adalah molekul yang tersusun dari atom-atom sejenis.</p>\n<table>\n<tr><th>Rumus</th><th>Nama</th><th>Jumlah atom</th></tr>\n<tr><td>O₂</td><td>Oksigen</td><td>2 atom O</td></tr>\n<tr><td>H₂</td><td>Hidrogen</td><td>2 atom H</td></tr>\n<tr><td>N₂</td><td>Nitrogen</td><td>2 atom N</td></tr>\n<tr><td>O₃</td><td>Ozon</td><td>3 atom O</td></tr>\n</table>\n<div class=\"example\"><b>Contoh:</b> 3O₂ artinya ada 3 molekul oksigen. Jumlah atom O = 3 × 2 = 6 atom.</div>\n", "mini_quiz": {"q": "O₂ disebut molekul unsur karena ...", "options": ["Tersusun dari atom berbeda", "Tersusun dari atom sejenis", "Tidak memiliki atom", "Tersusun dari logam dan nonlogam"], "answer": 1, "explain": "O₂ hanya tersusun dari atom oksigen, jadi termasuk molekul unsur."}}, {"id": "senyawa", "title": "Senyawa dan Molekul Senyawa", "must": ["Pengertian senyawa", "Nama senyawa dan contohnya", "Molekul senyawa", "Perbedaan unsur, senyawa, campuran"], "body": "\n<p><b>Senyawa</b> adalah zat tunggal yang tersusun dari dua atau lebih unsur berbeda yang bergabung secara kimia.</p>\n<p>Sifat senyawa dapat berbeda dari unsur penyusunnya. Contoh: natrium (Na) dan klorin (Cl) dapat membentuk garam dapur (NaCl).</p>\n<table>\n<tr><th>Rumus</th><th>Nama senyawa</th><th>Contoh/kegunaan</th></tr>\n<tr><td>H₂O</td><td>Air</td><td>Minum, mandi</td></tr>\n<tr><td>NaCl</td><td>Natrium klorida/garam dapur</td><td>Bumbu makanan</td></tr>\n<tr><td>CO₂</td><td>Karbon dioksida</td><td>Hasil pernapasan, minuman bersoda</td></tr>\n<tr><td>NH₃</td><td>Amonia</td><td>Bahan pembersih tertentu</td></tr>\n<tr><td>CaCO₃</td><td>Kalsium karbonat</td><td>Kapur, cangkang telur</td></tr>\n<tr><td>C₆H₁₂O₆</td><td>Glukosa</td><td>Sumber energi tubuh</td></tr>\n<tr><td>CH₄</td><td>Metana</td><td>Gas alam</td></tr>\n<tr><td>NaHCO₃</td><td>Natrium bikarbonat</td><td>Soda kue</td></tr>\n</table>\n<h4>Molekul senyawa</h4>\n<p><b>Molekul senyawa</b> adalah molekul yang tersusun dari atom berbeda jenis. Contoh: H₂O terdiri dari H dan O, CO₂ terdiri dari C dan O.</p>\n<div class=\"example\"><b>Contoh hitung:</b> 2H₂O berarti 2 molekul air. Jumlah H = 2 × 2 = 4 atom H. Jumlah O = 2 × 1 = 2 atom O. Total = 6 atom.</div>\n", "mini_quiz": {"q": "H₂O termasuk senyawa karena ...", "options": ["Tersusun dari H saja", "Tersusun dari O saja", "Tersusun dari unsur H dan O", "Tidak tersusun dari atom"], "answer": 2, "explain": "H₂O tersusun dari dua jenis unsur, yaitu hidrogen dan oksigen."}}, {"id": "atom", "title": "Atom: Proton, Elektron, Neutron", "must": ["Struktur atom", "Nomor atom", "Nomor massa", "Cara menghitung proton, elektron, neutron"], "body": "\n<p><b>Atom</b> adalah partikel terkecil penyusun unsur yang masih memiliki sifat unsur tersebut.</p>\n<ul>\n<li><b>Proton</b>: bermuatan positif, berada di inti atom.</li>\n<li><b>Neutron</b>: tidak bermuatan/netral, berada di inti atom.</li>\n<li><b>Elektron</b>: bermuatan negatif, bergerak mengelilingi inti atom.</li>\n</ul>\n<div class=\"formula\">Nomor atom = jumlah proton</div>\n<p>Pada atom netral:</p>\n<div class=\"formula\">jumlah proton = jumlah elektron</div>\n<p>Nomor massa:</p>\n<div class=\"formula\">Nomor massa = proton + neutron</div>\n<div class=\"formula\">Neutron = nomor massa - nomor atom</div>\n<div class=\"example\"><b>Contoh:</b> karbon memiliki nomor atom 6 dan nomor massa 12. Proton = 6, elektron = 6, neutron = 12 - 6 = 6.</div>\n<div class=\"remember\"><b>Cara hafal:</b> proton positif, neutron netral, elektron negatif.</div>\n", "mini_quiz": {"q": "Jika nomor atom 11 dan nomor massa 23, jumlah neutronnya adalah ...", "options": ["11", "12", "23", "34"], "answer": 1, "explain": "Neutron = nomor massa - nomor atom = 23 - 11 = 12."}}, {"id": "pemisahan-campuran", "title": "Macam-Macam Pemisahan Campuran", "must": ["Campuran homogen dan heterogen", "Filtrasi", "Evaporasi", "Distilasi", "Sublimasi", "Kromatografi", "Magnet"], "body": "\n<p><b>Campuran</b> adalah gabungan dua atau lebih zat yang tidak bergabung secara kimia.</p>\n<ul>\n<li><b>Campuran homogen</b>: tercampur merata. Contoh: air garam, air gula, udara.</li>\n<li><b>Campuran heterogen</b>: tidak tercampur merata. Contoh: air pasir, minyak-air, kerikil-pasir.</li>\n</ul>\n<table>\n<tr><th>Metode</th><th>Prinsip</th><th>Contoh</th></tr>\n<tr><td>Filtrasi/penyaringan</td><td>Ukuran partikel</td><td>Memisahkan pasir dari air</td></tr>\n<tr><td>Dekantasi</td><td>Menuangkan cairan dari endapan</td><td>Air lumpur yang sudah mengendap</td></tr>\n<tr><td>Sedimentasi</td><td>Pengendapan</td><td>Lumpur mengendap di dasar air</td></tr>\n<tr><td>Evaporasi/penguapan</td><td>Pelarut diuapkan</td><td>Membuat garam dari air laut</td></tr>\n<tr><td>Kristalisasi</td><td>Membentuk kristal</td><td>Pembuatan gula/garam kristal</td></tr>\n<tr><td>Distilasi/penyulingan</td><td>Perbedaan titik didih</td><td>Memisahkan alkohol dan air</td></tr>\n<tr><td>Sublimasi</td><td>Zat padat langsung menjadi gas</td><td>Kapur barus dari pasir</td></tr>\n<tr><td>Kromatografi</td><td>Perbedaan daya rambat zat warna</td><td>Memisahkan warna tinta</td></tr>\n<tr><td>Magnet</td><td>Sifat tertarik magnet</td><td>Serbuk besi dari pasir</td></tr>\n</table>\n<div class=\"remember\"><b>Cara hafal:</b> pasir-air = filtrasi. Garam-air = evaporasi. Alkohol-air = distilasi. Kapur barus-pasir = sublimasi. Tinta = kromatografi. Besi-pasir = magnet.</div>\n", "mini_quiz": {"q": "Metode untuk memisahkan garam dari air laut adalah ...", "options": ["Filtrasi", "Evaporasi/kristalisasi", "Magnet", "Kromatografi"], "answer": 1, "explain": "Air laut diuapkan sehingga air menguap dan garam tertinggal."}}]}, {"id": "bumi", "title": "Bumi, Gunung Api, Gempa, Lempeng", "icon": "🌋", "color": "orange", "summary": "Memahami lapisan bumi, gunung meletus, gempa, status siaga, dan gerakan lempeng.", "sections": [{"id": "lapisan-bumi", "title": "Lapisan-Lapisan Bumi", "must": ["Kerak bumi", "Mantel", "Inti luar", "Inti dalam"], "body": "\n<p>Bumi tersusun dari beberapa lapisan utama, dari luar ke dalam:</p>\n<div class=\"formula\">Kerak → Mantel → Inti Luar → Inti Dalam</div>\n<table>\n<tr><th>Lapisan</th><th>Ciri utama</th></tr>\n<tr><td>Kerak bumi</td><td>Lapisan paling luar, tempat manusia hidup, terdiri dari batuan dan tanah.</td></tr>\n<tr><td>Mantel bumi</td><td>Lapisan tebal di bawah kerak, berisi batuan panas yang dapat bergerak lambat.</td></tr>\n<tr><td>Inti luar</td><td>Berbentuk cair, terutama tersusun dari besi dan nikel.</td></tr>\n<tr><td>Inti dalam</td><td>Paling tengah, sangat panas, tetapi padat karena tekanan sangat besar.</td></tr>\n</table>\n<p>Kerak bumi dibagi menjadi kerak benua dan kerak samudra. Kerak benua lebih tebal, sedangkan kerak samudra lebih tipis dan lebih padat.</p>\n<div class=\"remember\"><b>Cara hafal:</b> Ke-Man-Lu-Dal = Kerak, Mantel, Inti Luar, Inti Dalam.</div>\n", "mini_quiz": {"q": "Lapisan bumi paling luar adalah ...", "options": ["Mantel", "Inti luar", "Kerak bumi", "Inti dalam"], "answer": 2, "explain": "Kerak bumi adalah lapisan paling luar tempat manusia hidup."}}, {"id": "gunung-meletus", "title": "Gunung Meletus dan Tanda-Tandanya", "must": ["Pengertian gunung meletus", "Magma dan lava", "Nama lain gunung api", "Tanda gunung akan meletus", "Dampak letusan"], "body": "\n<p><b>Gunung meletus</b> adalah peristiwa keluarnya magma, gas, abu, dan material dari dalam bumi ke permukaan.</p>\n<ul>\n<li><b>Magma</b>: batuan cair panas di dalam bumi.</li>\n<li><b>Lava</b>: magma yang sudah keluar ke permukaan.</li>\n<li><b>Erupsi</b>: letusan gunung api.</li>\n<li><b>Awan panas</b>: campuran gas panas, abu, dan material vulkanik yang bergerak cepat.</li>\n<li><b>Lahar</b>: aliran material vulkanik bercampur air.</li>\n</ul>\n<p>Nama lain gunung api adalah <b>vulkan</b>. Ilmu yang mempelajari gunung api disebut <b>vulkanologi</b>.</p>\n<h4>Tanda-tanda gunung akan meletus</h4>\n<ul>\n<li>Suhu sekitar gunung meningkat.</li>\n<li>Sumber air menjadi panas atau mengering.</li>\n<li>Sering terjadi gempa kecil.</li>\n<li>Terdengar suara gemuruh.</li>\n<li>Hewan turun dari gunung.</li>\n<li>Keluar asap tebal dan bau belerang dari kawah.</li>\n<li>Tumbuhan sekitar gunung layu.</li>\n</ul>\n<h4>Dampak gunung meletus</h4>\n<p><b>Negatif:</b> rumah rusak, gangguan pernapasan, tanaman mati, banjir lahar, awan panas, aktivitas terganggu.</p>\n<p><b>Positif:</b> tanah menjadi subur, terbentuk bahan tambang, menjadi objek wisata, membentuk bentang alam baru.</p>\n<div class=\"remember\"><b>Cara hafal tanda letusan:</b> panas, gempa, asap, hewan turun, bau belerang.</div>\n", "mini_quiz": {"q": "Magma yang keluar ke permukaan bumi disebut ...", "options": ["Lava", "Lahar", "Kawah", "Mantel"], "answer": 0, "explain": "Magma disebut lava setelah keluar ke permukaan bumi."}}, {"id": "status-siaga", "title": "Status Gunung Api dan Tindakan Saat Siaga", "must": ["Normal", "Waspada", "Siaga", "Awas", "Tindakan saat siaga"], "body": "\n<p>Status gunung api menunjukkan tingkat aktivitas gunung api.</p>\n<table>\n<tr><th>Status</th><th>Arti sederhana</th></tr>\n<tr><td>Normal</td><td>Aktivitas biasa, belum ada tanda bahaya.</td></tr>\n<tr><td>Waspada</td><td>Mulai ada peningkatan aktivitas.</td></tr>\n<tr><td>Siaga</td><td>Peningkatan aktivitas semakin nyata, masyarakat harus siap.</td></tr>\n<tr><td>Awas</td><td>Letusan besar mungkin segera terjadi atau sedang terjadi.</td></tr>\n</table>\n<h4>Tindakan saat status Siaga</h4>\n<ol>\n<li>Ikuti informasi resmi dari petugas, BPBD, PVMBG, atau pemerintah.</li>\n<li>Jangan percaya hoaks.</li>\n<li>Siapkan tas siaga bencana.</li>\n<li>Siapkan masker dan kacamata pelindung dari abu vulkanik.</li>\n<li>Siapkan makanan, air minum, obat pribadi, dokumen penting, senter, peluit, power bank, dan uang secukupnya.</li>\n<li>Ketahui jalur evakuasi.</li>\n<li>Jangan beraktivitas di zona bahaya.</li>\n<li>Segera mengungsi jika diperintahkan petugas.</li>\n</ol>\n<div class=\"remember\"><b>Intinya:</b> saat siaga, jangan menunggu panik. Siapkan barang, ikuti jalur evakuasi, dan dengarkan petugas resmi.</div>\n", "mini_quiz": {"q": "Saat status gunung api Siaga, tindakan paling tepat adalah ...", "options": ["Mendekati kawah untuk melihat kondisi", "Mengabaikan informasi resmi", "Menyiapkan tas siaga dan mengikuti arahan petugas", "Tetap berkemah di zona bahaya"], "answer": 2, "explain": "Saat Siaga, masyarakat harus siap evakuasi dan mengikuti informasi resmi."}}, {"id": "gempa", "title": "Gempa Bumi dan Kekuatan Gempa", "must": ["Pengertian gempa", "Gempa tektonik", "Gempa vulkanik", "Magnitudo", "Intensitas", "Gempa 2004"], "body": "\n<p><b>Gempa bumi</b> adalah getaran pada permukaan bumi akibat pelepasan energi dari dalam bumi secara tiba-tiba.</p>\n<h4>Jenis gempa berdasarkan penyebab</h4>\n<ul>\n<li><b>Gempa tektonik</b>: akibat pergerakan lempeng bumi. Biasanya paling merusak.</li>\n<li><b>Gempa vulkanik</b>: akibat aktivitas magma di gunung api.</li>\n<li><b>Gempa runtuhan</b>: akibat runtuhnya gua atau tanah bawah permukaan.</li>\n</ul>\n<h4>Kekuatan gempa</h4>\n<p><b>Magnitudo</b> menunjukkan besar energi gempa di sumbernya. Semakin besar magnitudo, semakin besar energi gempa.</p>\n<p><b>Intensitas</b> menunjukkan dampak gempa di suatu tempat. Tempat dekat pusat gempa biasanya merasakan intensitas lebih besar.</p>\n<table>\n<tr><th>Magnitudo</th><th>Gambaran umum</th></tr>\n<tr><td>&lt; 3</td><td>Sangat lemah</td></tr>\n<tr><td>3 - 4</td><td>Ringan</td></tr>\n<tr><td>4 - 5</td><td>Terasa jelas</td></tr>\n<tr><td>5 - 6</td><td>Dapat merusak ringan-sedang</td></tr>\n<tr><td>6 - 7</td><td>Kuat dan merusak</td></tr>\n<tr><td>7 - 8</td><td>Sangat kuat</td></tr>\n<tr><td>&gt; 8</td><td>Dahsyat, dapat memicu tsunami jika terjadi di laut</td></tr>\n</table>\n<h4>Gempa Indonesia tahun 2004</h4>\n<p>Gempa besar tahun 2004 terjadi pada 26 Desember 2004 di wilayah Sumatra-Andaman dan sangat berdampak di Aceh. Peristiwa ini dikenal sebagai gempa dan tsunami Aceh 2004.</p>\n", "mini_quiz": {"q": "Daerah Indonesia yang sangat terdampak gempa dan tsunami tahun 2004 adalah ...", "options": ["Aceh", "Bali", "Papua", "Kalimantan Barat"], "answer": 0, "explain": "Gempa dan tsunami besar 2004 sangat berdampak di Aceh."}}, {"id": "lempeng", "title": "Gerakan Lempeng Tektonik", "must": ["Divergen", "Konvergen", "Sesar mendatar/transform", "Dampak pergerakan lempeng"], "body": "\n<p>Permukaan bumi tersusun dari potongan besar yang disebut <b>lempeng tektonik</b>. Lempeng bergerak sangat lambat, tetapi dampaknya besar.</p>\n<table>\n<tr><th>Gerakan</th><th>Arti</th><th>Dampak</th></tr>\n<tr><td>Divergen</td><td>Dua lempeng saling menjauh</td><td>Terbentuk kerak baru, punggung tengah samudra, celah</td></tr>\n<tr><td>Konvergen</td><td>Dua lempeng saling mendekat/bertumbukan</td><td>Subduksi, palung laut, gunung api, gempa, pegunungan</td></tr>\n<tr><td>Sesar mendatar/transform</td><td>Dua lempeng saling bergeser sejajar</td><td>Gempa dan retakan</td></tr>\n</table>\n<h4>Dampak pergerakan lempeng</h4>\n<p><b>Negatif:</b> gempa, tsunami, gunung meletus, tanah longsor, kerusakan bangunan, korban jiwa.</p>\n<p><b>Positif:</b> terbentuk pegunungan, pulau, bahan tambang, tanah subur, dan sumber energi panas bumi.</p>\n<div class=\"remember\"><b>Cara hafal:</b> divergen = menjauh. Konvergen = ketemu. Transform = geser.</div>\n", "mini_quiz": {"q": "Gerakan dua lempeng yang saling menjauh disebut ...", "options": ["Konvergen", "Divergen", "Transform", "Subduksi"], "answer": 1, "explain": "Divergen berarti dua lempeng bergerak saling menjauh."}}]}], "flashcards": [{"front": "Getaran", "back": "Materi wajib: Definisi getaran; Simpangan dan amplitudo; Satu getaran penuh; Contoh sehari-hari", "tag": "Getaran, Gelombang, Bunyi"}, {"front": "Periode dan Frekuensi", "back": "Materi wajib: Rumus periode; Rumus frekuensi; Hubungan T dan f; Latihan hitungan sederhana", "tag": "Getaran, Gelombang, Bunyi"}, {"front": "Gelombang", "back": "Materi wajib: Definisi gelombang; Gelombang transversal; Gelombang longitudinal; Rumus cepat rambat gelombang", "tag": "Getaran, Gelombang, Bunyi"}, {"front": "Bunyi dan Nada", "back": "Materi wajib: Bunyi sebagai gelombang longitudinal; Nada; Frekuensi menentukan tinggi nada; Amplitudo menentukan kuat bunyi", "tag": "Getaran, Gelombang, Bunyi"}, {"front": "Pendengaran pada Hewan", "back": "Materi wajib: Infrasonik; Audiosonik; Ultrasonik; Ekolokasi", "tag": "Getaran, Gelombang, Bunyi"}, {"front": "Cahaya dan Macam Pemantulan", "back": "Materi wajib: Sifat cahaya; Hukum pemantulan; Pemantulan teratur; Pemantulan baur", "tag": "Cahaya, Cermin, Lensa, Mata, Alat Optik"}, {"front": "Cermin Cekung: Bayangan, Jarak Bayangan, Perbesaran", "back": "Materi wajib: Sifat cermin cekung; Sinar istimewa; Rumus cermin; Sifat bayangan berdasarkan ruang", "tag": "Cahaya, Cermin, Lensa, Mata, Alat Optik"}, {"front": "Sinar Istimewa pada Lensa", "back": "Materi wajib: Lensa cembung; Lensa cekung; Sinar istimewa; Perbedaan konvergen dan divergen", "tag": "Cahaya, Cermin, Lensa, Mata, Alat Optik"}, {"front": "Mata: Proses Masuk Cahaya dan Gangguan Mata", "back": "Materi wajib: Urutan cahaya masuk mata; Fungsi kornea, pupil, lensa, retina; Miopi; Hipermetropi; Presbiopi; Astigmatisma", "tag": "Cahaya, Cermin, Lensa, Mata, Alat Optik"}, {"front": "Alat Optik", "back": "Materi wajib: Lup; Mikroskop; Teropong; Kamera; Periskop; Kacamata", "tag": "Cahaya, Cermin, Lensa, Mata, Alat Optik"}, {"front": "Unsur dan Molekul Unsur", "back": "Materi wajib: Pengertian unsur; Unsur logam, nonlogam, semilogam; Molekul unsur; Menghitung jumlah atom", "tag": "Unsur, Atom, Molekul, Senyawa, Campuran"}, {"front": "Senyawa dan Molekul Senyawa", "back": "Materi wajib: Pengertian senyawa; Nama senyawa dan contohnya; Molekul senyawa; Perbedaan unsur, senyawa, campuran", "tag": "Unsur, Atom, Molekul, Senyawa, Campuran"}, {"front": "Atom: Proton, Elektron, Neutron", "back": "Materi wajib: Struktur atom; Nomor atom; Nomor massa; Cara menghitung proton, elektron, neutron", "tag": "Unsur, Atom, Molekul, Senyawa, Campuran"}, {"front": "Macam-Macam Pemisahan Campuran", "back": "Materi wajib: Campuran homogen dan heterogen; Filtrasi; Evaporasi; Distilasi; Sublimasi; Kromatografi; Magnet", "tag": "Unsur, Atom, Molekul, Senyawa, Campuran"}, {"front": "Lapisan-Lapisan Bumi", "back": "Materi wajib: Kerak bumi; Mantel; Inti luar; Inti dalam", "tag": "Bumi, Gunung Api, Gempa, Lempeng"}, {"front": "Gunung Meletus dan Tanda-Tandanya", "back": "Materi wajib: Pengertian gunung meletus; Magma dan lava; Nama lain gunung api; Tanda gunung akan meletus; Dampak letusan", "tag": "Bumi, Gunung Api, Gempa, Lempeng"}, {"front": "Status Gunung Api dan Tindakan Saat Siaga", "back": "Materi wajib: Normal; Waspada; Siaga; Awas; Tindakan saat siaga", "tag": "Bumi, Gunung Api, Gempa, Lempeng"}, {"front": "Gempa Bumi dan Kekuatan Gempa", "back": "Materi wajib: Pengertian gempa; Gempa tektonik; Gempa vulkanik; Magnitudo; Intensitas; Gempa 2004", "tag": "Bumi, Gunung Api, Gempa, Lempeng"}, {"front": "Gerakan Lempeng Tektonik", "back": "Materi wajib: Divergen; Konvergen; Sesar mendatar/transform; Dampak pergerakan lempeng", "tag": "Bumi, Gunung Api, Gempa, Lempeng"}, {"front": "Apa rumus frekuensi?", "back": "f = n/t. Frekuensi adalah jumlah getaran per detik.", "tag": "Rumus"}, {"front": "Apa rumus periode?", "back": "T = t/n. Periode adalah waktu untuk 1 getaran.", "tag": "Rumus"}, {"front": "Apa rumus cepat rambat gelombang?", "back": "v = λ × f.", "tag": "Rumus"}, {"front": "Apa rumus cermin/lensa tipis?", "back": "1/f = 1/s + 1/s'.", "tag": "Optik"}, {"front": "Apa rumus perbesaran?", "back": "M = s'/s = h'/h.", "tag": "Optik"}, {"front": "Miopi dibantu lensa apa?", "back": "Lensa cekung/minus.", "tag": "Mata"}, {"front": "Hipermetropi dibantu lensa apa?", "back": "Lensa cembung/plus.", "tag": "Mata"}, {"front": "Apa itu molekul unsur?", "back": "Molekul yang tersusun dari atom sejenis, misalnya O₂.", "tag": "Kimia"}, {"front": "Apa itu molekul senyawa?", "back": "Molekul yang tersusun dari atom berbeda, misalnya H₂O.", "tag": "Kimia"}, {"front": "Apa beda magma dan lava?", "back": "Magma di dalam bumi; lava adalah magma yang keluar ke permukaan.", "tag": "Bumi"}, {"front": "Apa tiga gerakan lempeng?", "back": "Divergen, konvergen, dan transform/sesar mendatar.", "tag": "Bumi"}], "questions": [{"q": "Gerak bolak-balik secara teratur melalui titik keseimbangan disebut ...", "options": ["Gelombang", "Getaran", "Nada", "Pembiasan"], "answer": 1, "topic": "Getaran", "explain": "Getaran adalah gerak bolak-balik melalui titik keseimbangan."}, {"q": "Simpangan terbesar dari titik keseimbangan disebut ...", "options": ["Frekuensi", "Periode", "Amplitudo", "Panjang gelombang"], "answer": 2, "topic": "Getaran", "explain": "Amplitudo adalah simpangan paling jauh."}, {"q": "Sebuah benda bergetar 30 kali dalam 10 detik. Frekuensinya adalah ...", "options": ["0,3 Hz", "3 Hz", "10 Hz", "30 Hz"], "answer": 1, "topic": "Periode & Frekuensi", "explain": "f = n/t = 30/10 = 3 Hz."}, {"q": "Jika frekuensi getaran 5 Hz, periodenya adalah ...", "options": ["5 s", "1 s", "0,5 s", "0,2 s"], "answer": 3, "topic": "Periode & Frekuensi", "explain": "T = 1/f = 1/5 = 0,2 s."}, {"q": "Getaran yang merambat disebut ...", "options": ["Gelombang", "Nada", "Cahaya saja", "Resonansi"], "answer": 0, "topic": "Gelombang", "explain": "Gelombang adalah getaran yang merambat."}, {"q": "Gelombang dengan arah getar tegak lurus arah rambat disebut ...", "options": ["Longitudinal", "Transversal", "Ultrasonik", "Infrasonik"], "answer": 1, "topic": "Gelombang", "explain": "Gelombang transversal memiliki arah getar tegak lurus arah rambat."}, {"q": "Gelombang bunyi termasuk gelombang ...", "options": ["Transversal", "Longitudinal", "Cahaya", "Elektromagnetik"], "answer": 1, "topic": "Bunyi", "explain": "Bunyi adalah gelombang longitudinal."}, {"q": "Rumus cepat rambat gelombang adalah ...", "options": ["v = λ × f", "f = t/n", "T = n/t", "M = s/s'"], "answer": 0, "topic": "Gelombang", "explain": "Cepat rambat gelombang dihitung dengan v = λ × f."}, {"q": "Nada tinggi disebabkan oleh ...", "options": ["Frekuensi tinggi", "Frekuensi rendah", "Amplitudo kecil", "Warna sumber bunyi"], "answer": 0, "topic": "Nada", "explain": "Frekuensi menentukan tinggi-rendah nada."}, {"q": "Bunyi yang dapat didengar manusia berada pada rentang ...", "options": ["< 20 Hz", "20 Hz - 20.000 Hz", "> 20.000 Hz", "> 200.000 Hz"], "answer": 1, "topic": "Pendengaran", "explain": "Rentang audiosonik manusia sekitar 20 Hz sampai 20.000 Hz."}, {"q": "Kelelawar menggunakan bunyi ultrasonik untuk ...", "options": ["Fotosintesis", "Ekolokasi", "Evaporasi", "Akomodasi"], "answer": 1, "topic": "Pendengaran hewan", "explain": "Ekolokasi memakai pantulan bunyi untuk mengetahui posisi benda."}, {"q": "Bunyi tidak dapat merambat di ...", "options": ["Air", "Udara", "Logam", "Ruang hampa"], "answer": 3, "topic": "Bunyi", "explain": "Bunyi membutuhkan medium perambatan."}, {"q": "Peristiwa kembalinya cahaya setelah mengenai permukaan benda disebut ...", "options": ["Pembiasan", "Pemantulan", "Evaporasi", "Sublimasi"], "answer": 1, "topic": "Pemantulan", "explain": "Pemantulan adalah kembalinya cahaya dari permukaan benda."}, {"q": "Pemantulan cahaya pada permukaan cermin datar termasuk ...", "options": ["Pemantulan baur", "Pemantulan teratur", "Pembiasan", "Kromatografi"], "answer": 1, "topic": "Pemantulan", "explain": "Cermin datar permukaannya halus sehingga memantulkan cahaya secara teratur."}, {"q": "Sudut datang pada pemantulan cahaya besarnya ... sudut pantul.", "options": ["lebih besar dari", "lebih kecil dari", "sama dengan", "tidak berhubungan dengan"], "answer": 2, "topic": "Pemantulan", "explain": "Hukum pemantulan: sudut datang = sudut pantul."}, {"q": "Cermin cekung bersifat ...", "options": ["Divergen", "Konvergen", "Tidak memantulkan cahaya", "Selalu memperkecil"], "answer": 1, "topic": "Cermin", "explain": "Cermin cekung mengumpulkan cahaya."}, {"q": "Sinar datang sejajar sumbu utama pada cermin cekung akan dipantulkan melalui ...", "options": ["Fokus", "Pusat optik", "Belakang mata", "Retina"], "answer": 0, "topic": "Cermin cekung", "explain": "Sinar sejajar dipantulkan melalui fokus."}, {"q": "Benda di ruang I cermin cekung menghasilkan bayangan ...", "options": ["Nyata, terbalik, diperkecil", "Maya, tegak, diperbesar", "Nyata, tegak, sama besar", "Tidak ada bayangan"], "answer": 1, "topic": "Cermin cekung", "explain": "Benda di antara cermin dan fokus menghasilkan bayangan maya, tegak, diperbesar."}, {"q": "Benda 30 cm di depan cermin cekung dengan fokus 10 cm. Jarak bayangan adalah ...", "options": ["10 cm", "15 cm", "20 cm", "30 cm"], "answer": 1, "topic": "Hitungan cermin", "explain": "1/s' = 1/10 - 1/30 = 2/30, maka s' = 15 cm."}, {"q": "Lensa cembung bersifat ...", "options": ["Menyebarkan cahaya", "Mengumpulkan cahaya", "Menyerap cahaya", "Tidak membiaskan cahaya"], "answer": 1, "topic": "Lensa", "explain": "Lensa cembung adalah lensa konvergen."}, {"q": "Lensa cekung digunakan untuk membantu penderita ...", "options": ["Miopi", "Hipermetropi", "Katarak", "Presbiopi saja"], "answer": 0, "topic": "Mata", "explain": "Miopi/rabun jauh dibantu lensa cekung/minus."}, {"q": "Urutan cahaya masuk ke mata yang benar adalah ...", "options": ["Retina-lensa-pupil-kornea", "Kornea-pupil-lensa-retina", "Pupil-lensa-kornea-retina", "Lensa-retina-kornea-pupil"], "answer": 1, "topic": "Mata", "explain": "Cahaya melewati kornea, pupil, lensa, lalu retina."}, {"q": "Hipermetropi dibantu dengan lensa ...", "options": ["Cekung/minus", "Cembung/plus", "Datar", "Silindris saja"], "answer": 1, "topic": "Mata", "explain": "Hipermetropi/rabun dekat dibantu lensa cembung/plus."}, {"q": "Bagian mata yang menjadi tempat terbentuknya bayangan adalah ...", "options": ["Iris", "Pupil", "Retina", "Kornea"], "answer": 2, "topic": "Mata", "explain": "Retina berfungsi seperti layar pada mata."}, {"q": "Alat optik untuk melihat benda sangat kecil adalah ...", "options": ["Teropong", "Mikroskop", "Periskop", "Spion"], "answer": 1, "topic": "Alat optik", "explain": "Mikroskop digunakan untuk melihat objek sangat kecil."}, {"q": "Periskop sederhana biasanya menggunakan ...", "options": ["Dua cermin datar", "Dua magnet", "Satu prisma air", "Satu pegas"], "answer": 0, "topic": "Alat optik", "explain": "Periskop sederhana menggunakan dua cermin datar."}, {"q": "Zat tunggal yang tidak dapat diuraikan lagi menjadi zat lebih sederhana disebut ...", "options": ["Campuran", "Unsur", "Larutan", "Suspensi"], "answer": 1, "topic": "Unsur", "explain": "Unsur adalah zat tunggal paling sederhana secara kimia."}, {"q": "Contoh unsur logam adalah ...", "options": ["Oksigen", "Hidrogen", "Besi", "Karbon"], "answer": 2, "topic": "Unsur", "explain": "Besi/Fe termasuk unsur logam."}, {"q": "O₂ termasuk ...", "options": ["Molekul unsur", "Molekul senyawa", "Campuran heterogen", "Larutan"], "answer": 0, "topic": "Molekul unsur", "explain": "O₂ terdiri dari atom sejenis, yaitu oksigen."}, {"q": "Jumlah atom O dalam 3O₂ adalah ...", "options": ["2", "3", "5", "6"], "answer": 3, "topic": "Molekul unsur", "explain": "3O₂ berarti 3 × 2 = 6 atom O."}, {"q": "H₂O termasuk senyawa karena tersusun dari ...", "options": ["Atom sejenis saja", "Unsur H dan O", "Campuran air dan garam", "Atom O saja"], "answer": 1, "topic": "Senyawa", "explain": "H₂O tersusun dari hidrogen dan oksigen."}, {"q": "Nama senyawa NaCl adalah ...", "options": ["Karbon dioksida", "Natrium klorida", "Amonia", "Glukosa"], "answer": 1, "topic": "Senyawa", "explain": "NaCl adalah natrium klorida atau garam dapur."}, {"q": "Partikel atom yang bermuatan positif adalah ...", "options": ["Proton", "Neutron", "Elektron", "Molekul"], "answer": 0, "topic": "Atom", "explain": "Proton bermuatan positif."}, {"q": "Partikel atom yang bermuatan negatif adalah ...", "options": ["Proton", "Neutron", "Elektron", "Inti atom"], "answer": 2, "topic": "Atom", "explain": "Elektron bermuatan negatif dan bergerak mengelilingi inti."}, {"q": "Atom netral memiliki jumlah proton yang sama dengan jumlah ...", "options": ["Neutron", "Elektron", "Molekul", "Nomor massa"], "answer": 1, "topic": "Atom", "explain": "Pada atom netral, proton = elektron."}, {"q": "Jika nomor atom 8 dan nomor massa 16, jumlah neutron adalah ...", "options": ["4", "8", "16", "24"], "answer": 1, "topic": "Atom", "explain": "Neutron = nomor massa - nomor atom = 16 - 8 = 8."}, {"q": "CO₂ termasuk ...", "options": ["Molekul unsur", "Molekul senyawa", "Unsur logam", "Campuran heterogen"], "answer": 1, "topic": "Molekul senyawa", "explain": "CO₂ tersusun dari atom C dan O."}, {"q": "Campuran yang tercampur merata disebut ...", "options": ["Homogen", "Heterogen", "Unsur", "Atom"], "answer": 0, "topic": "Campuran", "explain": "Campuran homogen tercampur merata."}, {"q": "Metode pemisahan pasir dari air adalah ...", "options": ["Evaporasi", "Filtrasi", "Sublimasi", "Kromatografi"], "answer": 1, "topic": "Pemisahan campuran", "explain": "Pasir tidak larut dalam air sehingga dapat disaring."}, {"q": "Metode pemisahan alkohol dan air berdasarkan perbedaan titik didih adalah ...", "options": ["Distilasi", "Magnet", "Filtrasi", "Dekantasi"], "answer": 0, "topic": "Pemisahan campuran", "explain": "Distilasi memanfaatkan perbedaan titik didih."}, {"q": "Metode pemisahan warna tinta adalah ...", "options": ["Kromatografi", "Sublimasi", "Evaporasi", "Magnet"], "answer": 0, "topic": "Pemisahan campuran", "explain": "Kromatografi dapat memisahkan zat warna."}, {"q": "Memisahkan serbuk besi dari pasir dapat dilakukan dengan ...", "options": ["Magnet", "Distilasi", "Evaporasi", "Kromatografi"], "answer": 0, "topic": "Pemisahan campuran", "explain": "Besi tertarik magnet, pasir tidak."}, {"q": "Lapisan bumi paling luar adalah ...", "options": ["Kerak bumi", "Mantel", "Inti luar", "Inti dalam"], "answer": 0, "topic": "Lapisan bumi", "explain": "Kerak bumi adalah lapisan terluar."}, {"q": "Lapisan bumi yang berbentuk cair dan tersusun terutama dari besi dan nikel adalah ...", "options": ["Kerak", "Mantel", "Inti luar", "Inti dalam"], "answer": 2, "topic": "Lapisan bumi", "explain": "Inti luar bersifat cair."}, {"q": "Magma yang keluar ke permukaan bumi disebut ...", "options": ["Lava", "Lahar", "Kawah", "Awan"], "answer": 0, "topic": "Gunung api", "explain": "Magma disebut lava setelah keluar ke permukaan."}, {"q": "Nama lain gunung api adalah ...", "options": ["Vulkan", "Erosi", "Abrasi", "Sedimen"], "answer": 0, "topic": "Gunung api", "explain": "Gunung api juga disebut vulkan."}, {"q": "Salah satu tanda gunung akan meletus adalah ...", "options": ["Hewan turun dari gunung", "Air selalu makin dingin", "Tidak ada gempa kecil", "Asap kawah hilang total"], "answer": 0, "topic": "Gunung api", "explain": "Hewan turun, suhu naik, gempa kecil, dan asap tebal adalah tanda aktivitas meningkat."}, {"q": "Status gunung api yang lebih tinggi dari Waspada dan menandakan masyarakat harus siap adalah ...", "options": ["Normal", "Siaga", "Aman", "Tenang"], "answer": 1, "topic": "Status gunung api", "explain": "Siaga berarti aktivitas semakin nyata dan masyarakat harus siap."}, {"q": "Tindakan saat status Siaga yang benar adalah ...", "options": ["Mendekati kawah", "Menyiapkan tas siaga dan jalur evakuasi", "Mengabaikan petugas", "Berkemah di zona bahaya"], "answer": 1, "topic": "Mitigasi", "explain": "Saat Siaga, siapkan perlengkapan dan ikuti arahan resmi."}, {"q": "Gempa akibat pergerakan lempeng disebut gempa ...", "options": ["Vulkanik", "Tektonik", "Runtuhan", "Buatan"], "answer": 1, "topic": "Gempa", "explain": "Gempa tektonik terjadi akibat pergerakan lempeng."}, {"q": "Ukuran yang menunjukkan besar energi gempa di sumbernya disebut ...", "options": ["Magnitudo", "Intensitas", "Amplitudo", "Periode"], "answer": 0, "topic": "Gempa", "explain": "Magnitudo menggambarkan energi gempa."}, {"q": "Saat gempa di dalam kelas, tindakan pertama yang tepat adalah ...", "options": ["Berlari ke jendela", "Berlindung di bawah meja kuat dan lindungi kepala", "Naik lift", "Mendekati lemari"], "answer": 1, "topic": "Mitigasi gempa", "explain": "Saat guncangan, lindungi kepala dan berlindung di bawah meja kuat."}, {"q": "Gerakan lempeng yang saling menjauh disebut ...", "options": ["Konvergen", "Divergen", "Transform", "Subduksi"], "answer": 1, "topic": "Lempeng", "explain": "Divergen berarti saling menjauh."}, {"q": "Gerakan lempeng yang saling mendekat/bertumbukan disebut ...", "options": ["Divergen", "Konvergen", "Transform", "Ekolokasi"], "answer": 1, "topic": "Lempeng", "explain": "Konvergen berarti bertemu atau bertumbukan."}, {"q": "Gerakan dua lempeng yang saling bergeser sejajar disebut ...", "options": ["Sesar mendatar/transform", "Divergen", "Konvergen", "Evaporasi"], "answer": 0, "topic": "Lempeng", "explain": "Transform atau sesar mendatar adalah gerakan saling geser."}, {"q": "Pergerakan lempeng konvergen dapat menyebabkan ...", "options": ["Subduksi, gempa, gunung api", "Nada tinggi", "Kromatografi", "Pembentukan O₂"], "answer": 0, "topic": "Lempeng", "explain": "Konvergen dapat menyebabkan subduksi, gempa, palung, dan gunung api."}, {"q": "Gempa dan tsunami besar di Indonesia tahun 2004 sangat berdampak di ...", "options": ["Aceh", "Banjarmasin", "Pontianak", "Yogyakarta saja"], "answer": 0, "topic": "Gempa 2004", "explain": "Peristiwa 26 Desember 2004 dikenal sebagai gempa dan tsunami Aceh."}, {"q": "Dampak positif letusan gunung api dalam jangka panjang adalah ...", "options": ["Tanah menjadi subur", "Selalu menyebabkan banjir", "Selalu menghancurkan semua kota", "Menghilangkan semua mineral"], "answer": 0, "topic": "Gunung api", "explain": "Abu vulkanik dapat membuat tanah menjadi subur setelah waktu tertentu."}, {"q": "Benda yang berada di depan cermin datar memiliki bayangan yang ...", "options": ["Maya, tegak, sama besar", "Nyata, terbalik, diperbesar", "Nyata, tegak, diperkecil", "Maya, terbalik, diperbesar"], "answer": 0, "topic": "Cermin datar", "explain": "Cermin datar menghasilkan bayangan maya, tegak, sama besar."}, {"q": "Bagian mata yang mengatur besar kecilnya pupil adalah ...", "options": ["Iris", "Retina", "Saraf optik", "Sklera"], "answer": 0, "topic": "Mata", "explain": "Iris mengatur ukuran pupil."}, {"q": "Bunyi dengan frekuensi kurang dari 20 Hz disebut ...", "options": ["Infrasonik", "Audiosonik", "Ultrasonik", "Nada"], "answer": 0, "topic": "Bunyi", "explain": "Infrasonik berada di bawah 20 Hz."}, {"q": "Bunyi dengan frekuensi lebih dari 20.000 Hz disebut ...", "options": ["Infrasonik", "Audiosonik", "Ultrasonik", "Desah"], "answer": 2, "topic": "Bunyi", "explain": "Ultrasonik berada di atas 20.000 Hz."}, {"q": "Pada rumus v = λ × f, lambang λ menyatakan ...", "options": ["Panjang gelombang", "Frekuensi", "Periode", "Massa"], "answer": 0, "topic": "Gelombang", "explain": "λ atau lambda adalah panjang gelombang."}, {"q": "Campuran air dan minyak termasuk campuran ...", "options": ["Homogen", "Heterogen", "Unsur", "Senyawa tunggal"], "answer": 1, "topic": "Campuran", "explain": "Air dan minyak tidak tercampur merata sehingga heterogen."}, {"q": "Rumus kimia glukosa adalah ...", "options": ["NaCl", "H₂O", "C₆H₁₂O₆", "CO₂"], "answer": 2, "topic": "Senyawa", "explain": "Glukosa memiliki rumus C₆H₁₂O₆."}, {"q": "Dalam 2CO₂, jumlah atom O adalah ...", "options": ["2", "3", "4", "6"], "answer": 2, "topic": "Molekul senyawa", "explain": "2CO₂ mengandung 2 × 2 = 4 atom O."}, {"q": "Alat untuk melihat benda jauh agar tampak dekat adalah ...", "options": ["Teropong", "Mikroskop", "Lup", "Cermin datar"], "answer": 0, "topic": "Alat optik", "explain": "Teropong digunakan untuk mengamati benda jauh."}, {"q": "Cermin cembung biasa digunakan pada ...", "options": ["Spion kendaraan", "Kaca pembesar", "Mikroskop", "Kacamata minus"], "answer": 0, "topic": "Cermin", "explain": "Spion menggunakan cermin cembung agar daerah pandang lebih luas."}], "matchingPairs": [["Getaran", "Gerak bolak-balik melalui titik keseimbangan"], ["Frekuensi", "Banyaknya getaran tiap detik"], ["Periode", "Waktu untuk satu getaran"], ["Amplitudo", "Simpangan terbesar"], ["Ultrasonik", "Bunyi dengan frekuensi lebih dari 20.000 Hz"], ["Infrasonik", "Bunyi dengan frekuensi kurang dari 20 Hz"], ["Miopi", "Rabun jauh, dibantu lensa cekung"], ["Hipermetropi", "Rabun dekat, dibantu lensa cembung"], ["Filtrasi", "Pemisahan dengan penyaringan"], ["Distilasi", "Pemisahan berdasarkan titik didih"], ["Sublimasi", "Padat langsung menjadi gas"], ["Divergen", "Lempeng saling menjauh"], ["Konvergen", "Lempeng saling bertumbukan"], ["Transform", "Lempeng saling bergeser"], ["Lava", "Magma yang keluar ke permukaan"]]};
+
+let currentSection = 'home';
+let activeModule = 'all';
+let cardIndex = 0;
+let cardFlipped = false;
+let quizList = [];
+let quizIndex = 0;
+let quizScore = 0;
+let quizAnswered = false;
+let examQuestions = [];
+let examIndex = 0;
+let examAnswers = [];
+let examTimer = null;
+let examRemaining = 1800;
+let matchState = { left:null, right:null, score:0, done:new Set() };
+
+function $(id) { return document.getElementById(id); }
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i=a.length-1;i>0;i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function escapeHTML(str) {
+  return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));
+}
+
+function showSection(id) {
+  currentSection = id;
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  $(id).classList.add('active');
+  document.querySelectorAll('.navlinks button[data-section]').forEach(b => b.classList.toggle('active', b.dataset.section === id));
+  window.scrollTo({top:0, behavior:'smooth'});
+  if(id === 'quiz' && quizList.length === 0) resetQuiz();
+  if(id === 'games') initMatching();
+}
+document.querySelectorAll('.navlinks button[data-section]').forEach(btn => btn.addEventListener('click', () => showSection(btn.dataset.section)));
+$('themeBtn').addEventListener('click', () => {
+  const body = document.body;
+  body.dataset.theme = body.dataset.theme === 'dark' ? 'light' : 'dark';
+});
+
+function initHome() {
+  $('statModules').textContent = DATA.modules.length;
+  $('statSections').textContent = DATA.modules.reduce((n,m)=>n+m.sections.length,0);
+  $('statQuestions').textContent = DATA.questions.length;
+  $('statCards').textContent = DATA.flashcards.length;
+
+  $('moduleCards').innerHTML = DATA.modules.map(m => `
+    <div class="card module-card" onclick="openModule('${m.id}')">
+      <div class="icon">${m.icon}</div>
+      <h3>${m.title}</h3>
+      <p>${m.summary}</p>
+      <div class="must-list"><span class="tag">${m.sections.length} submateri</span><span class="tag">Buka →</span></div>
+    </div>
+  `).join('');
+}
+
+function openModule(id) {
+  activeModule = id;
+  showSection('materi');
+  renderTopicTabs();
+  renderLessons();
+}
+
+function renderTopicTabs() {
+  $('topicTabs').innerHTML = `<button class="${activeModule==='all'?'active':''}" onclick="setModule('all')">Semua</button>` +
+    DATA.modules.map(m => `<button class="${activeModule===m.id?'active':''}" onclick="setModule('${m.id}')">${m.icon} ${m.title}</button>`).join('');
+}
+function setModule(id) { activeModule=id; renderTopicTabs(); renderLessons(); }
+
+function lessonText(s) {
+  const div = document.createElement('div');
+  div.innerHTML = s.body;
+  return (s.title + ' ' + s.must.join(' ') + ' ' + div.textContent).toLowerCase();
+}
+function renderLessons() {
+  const q = $('searchInput').value.trim().toLowerCase();
+  let html = '';
+  DATA.modules.forEach(m => {
+    if(activeModule !== 'all' && activeModule !== m.id) return;
+    m.sections.forEach(s => {
+      if(q && !lessonText(s).includes(q)) return;
+      html += `
+        <article class="card lesson" id="lesson-${s.id}">
+          <div class="lesson-head" onclick="toggleLesson('${s.id}')">
+            <div>
+              <small>${m.icon} ${m.title}</small>
+              <h3>${s.title}</h3>
+              <div class="must-list">${s.must.map(x=>`<span class="tag">${x}</span>`).join('')}</div>
+            </div>
+            <button class="pillbtn" type="button">Buka/Tutup</button>
+          </div>
+          <div class="lesson-body">
+            <h4>Materi Wajib</h4>
+            ${s.body}
+            <div class="miniquiz" id="miniquiz-${s.id}">
+              <b>Mini Quiz</b>
+              <p>${escapeHTML(s.mini_quiz.q)}</p>
+              <div class="answers">
+                ${s.mini_quiz.options.map((o,i)=>`<button class="option" onclick="answerMini('${s.id}', ${i})">${escapeHTML(o)}</button>`).join('')}
+              </div>
+              <div class="remember hidden" id="miniExplain-${s.id}"></div>
+            </div>
+          </div>
+        </article>`;
+    });
+  });
+  $('lessons').innerHTML = html || `<div class="card"><h3>Tidak ditemukan</h3><p>Coba kata kunci lain, misalnya "lensa", "gempa", "atom", atau "frekuensi".</p></div>`;
+  updateReadProgress();
+}
+function toggleLesson(id) {
+  const el = $('lesson-' + id);
+  el.classList.toggle('open');
+  if(el.classList.contains('open')) {
+    const read = JSON.parse(localStorage.getItem('ipa8_read') || '[]');
+    if(!read.includes(id)) {
+      read.push(id);
+      localStorage.setItem('ipa8_read', JSON.stringify(read));
+    }
+  }
+  updateReadProgress();
+}
+function expandAll() {
+  document.querySelectorAll('.lesson').forEach(el => {
+    el.classList.add('open');
+    const id = el.id.replace('lesson-','');
+    const read = JSON.parse(localStorage.getItem('ipa8_read') || '[]');
+    if(!read.includes(id)) read.push(id);
+    localStorage.setItem('ipa8_read', JSON.stringify(read));
+  });
+  updateReadProgress();
+}
+function collapseAll() { document.querySelectorAll('.lesson').forEach(el => el.classList.remove('open')); }
+function updateReadProgress() {
+  const total = DATA.modules.reduce((n,m)=>n+m.sections.length,0);
+  const read = JSON.parse(localStorage.getItem('ipa8_read') || '[]');
+  const pct = Math.min(100, Math.round((read.length/total)*100));
+  $('readProgress').style.width = pct + '%';
+  $('readText').textContent = pct + '%';
+}
+$('searchInput').addEventListener('input', renderLessons);
+
+function answerMini(id, ans) {
+  let mini;
+  for(const m of DATA.modules) for(const s of m.sections) if(s.id === id) mini = s.mini_quiz;
+  const box = $('miniquiz-' + id);
+  const buttons = box.querySelectorAll('button.option');
+  buttons.forEach((b,i) => {
+    b.disabled = true;
+    if(i === mini.answer) b.classList.add('correct');
+    if(i === ans && ans !== mini.answer) b.classList.add('wrong');
+  });
+  const exp = $('miniExplain-' + id);
+  exp.classList.remove('hidden');
+  exp.innerHTML = `<b>${ans === mini.answer ? 'Benar!' : 'Belum tepat.'}</b> ${mini.explain}`;
+}
+
+function initFlashcards() { renderCard(); }
+function renderCard() {
+  const c = DATA.flashcards[cardIndex];
+  $('flashcard').innerHTML = cardFlipped
+    ? `<span class="badge">${escapeHTML(c.tag)} • JAWABAN</span><h3>${escapeHTML(c.back)}</h3><p>Klik lagi untuk melihat pertanyaan.</p>`
+    : `<span class="badge">${escapeHTML(c.tag)} • PERTANYAAN</span><h3>${escapeHTML(c.front)}</h3><p>Klik kartu untuk membuka jawaban.</p>`;
+  $('cardCounter').textContent = `${cardIndex+1}/${DATA.flashcards.length}`;
+  $('cardProgress').style.width = `${((cardIndex+1)/DATA.flashcards.length)*100}%`;
+}
+function flipCard() { cardFlipped = !cardFlipped; renderCard(); }
+function nextCard() { cardIndex = (cardIndex + 1) % DATA.flashcards.length; cardFlipped=false; renderCard(); }
+function prevCard() { cardIndex = (cardIndex - 1 + DATA.flashcards.length) % DATA.flashcards.length; cardFlipped=false; renderCard(); }
+function shuffleCards() {
+  DATA.flashcards = shuffle(DATA.flashcards);
+  cardIndex = 0; cardFlipped=false; renderCard();
+}
+
+function initQuizTopics() {
+  const topics = [...new Set(DATA.questions.map(q=>q.topic))].sort();
+  $('quizTopic').innerHTML = `<option value="all">Semua topik</option>` + topics.map(t=>`<option value="${escapeHTML(t)}">${escapeHTML(t)}</option>`).join('');
+}
+function resetQuiz() {
+  const topic = $('quizTopic').value || 'all';
+  quizList = shuffle(DATA.questions.filter(q => topic === 'all' || q.topic === topic));
+  quizIndex = 0; quizScore = 0; quizAnswered=false;
+  renderQuiz();
+}
+function renderQuiz() {
+  if(!quizList.length) {
+    $('quizQ').textContent = 'Tidak ada soal untuk topik ini.';
+    $('quizOptions').innerHTML = '';
+    return;
+  }
+  const q = quizList[quizIndex];
+  quizAnswered = false;
+  $('quizNumber').textContent = `Soal ${quizIndex+1}/${quizList.length} • ${q.topic}`;
+  $('quizScore').textContent = quizScore;
+  $('quizProgress').style.width = `${((quizIndex)/quizList.length)*100}%`;
+  $('quizQ').textContent = q.q;
+  $('quizExplain').classList.add('hidden');
+  $('nextQuizBtn').classList.add('hidden');
+  $('quizOptions').innerHTML = q.options.map((o,i)=>`<button class="quiz-option" onclick="answerQuiz(${i})">${String.fromCharCode(65+i)}. ${escapeHTML(o)}</button>`).join('');
+}
+function answerQuiz(i) {
+  if(quizAnswered) return;
+  quizAnswered = true;
+  const q = quizList[quizIndex];
+  const buttons = $('quizOptions').querySelectorAll('button');
+  buttons.forEach((b,idx)=> {
+    b.disabled = true;
+    if(idx === q.answer) b.classList.add('correct');
+    if(idx === i && i !== q.answer) b.classList.add('wrong');
+  });
+  if(i === q.answer) quizScore++;
+  $('quizScore').textContent = quizScore;
+  $('quizExplain').classList.remove('hidden');
+  $('quizExplain').innerHTML = `<b>${i===q.answer?'Benar!':'Salah.'}</b> Jawaban: <b>${String.fromCharCode(65+q.answer)}. ${escapeHTML(q.options[q.answer])}</b><br>${escapeHTML(q.explain)}`;
+  $('nextQuizBtn').classList.remove('hidden');
+}
+function nextQuiz() {
+  quizIndex++;
+  if(quizIndex >= quizList.length) {
+    const pct = Math.round(quizScore / quizList.length * 100);
+    $('quizQ').textContent = `Selesai! Nilai kamu ${pct}.`;
+    $('quizOptions').innerHTML = '';
+    $('quizExplain').classList.remove('hidden');
+    $('quizExplain').innerHTML = pct >= 80 ? 'Bagus. Kamu sudah cukup siap. Tetap ulangi topik yang masih ragu.' : 'Nilai masih bisa naik. Baca ulang materi, lalu ulangi kuis.';
+    $('nextQuizBtn').classList.add('hidden');
+    $('quizProgress').style.width = '100%';
+    return;
+  }
+  renderQuiz();
+}
+function speakCurrentQuestion() {
+  if(quizList.length) speak(quizList[quizIndex].q);
+}
+
+function startExam() {
+  clearInterval(examTimer);
+  examQuestions = shuffle(DATA.questions).slice(0, 30);
+  examAnswers = new Array(examQuestions.length).fill(null);
+  examIndex = 0; examRemaining = 1800;
+  $('examIntro').classList.add('hidden');
+  $('examResult').classList.add('hidden');
+  $('examActive').classList.remove('hidden');
+  renderExam();
+  examTimer = setInterval(() => {
+    examRemaining--;
+    updateExamTime();
+    if(examRemaining <= 0) finishExam();
+  }, 1000);
+}
+function updateExamTime() {
+  const m = Math.floor(examRemaining/60);
+  const s = examRemaining%60;
+  $('examTimer').textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  $('examTimeBar').style.width = `${Math.max(0, examRemaining/1800*100)}%`;
+}
+function renderExam() {
+  const q = examQuestions[examIndex];
+  $('examCounter').textContent = `Soal ${examIndex+1}/${examQuestions.length}`;
+  $('examTopic').textContent = q.topic;
+  $('examQ').textContent = q.q;
+  $('examOptions').innerHTML = q.options.map((o,i)=>`<button class="quiz-option ${examAnswers[examIndex]===i?'selected correct':''}" onclick="selectExam(${i})">${String.fromCharCode(65+i)}. ${escapeHTML(o)}</button>`).join('');
+  renderExamNav();
+  updateExamTime();
+}
+function selectExam(i) { examAnswers[examIndex] = i; renderExam(); }
+function nextExam() { if(examIndex < examQuestions.length-1) { examIndex++; renderExam(); } }
+function prevExam() { if(examIndex > 0) { examIndex--; renderExam(); } }
+function goExam(i) { examIndex = i; renderExam(); }
+function renderExamNav() {
+  $('examNav').innerHTML = examQuestions.map((q,i)=>`<button class="${examAnswers[i]!==null?'answered':''} ${i===examIndex?'current':''}" onclick="goExam(${i})">${i+1}</button>`).join('');
+}
+function finishExam() {
+  clearInterval(examTimer);
+  $('examActive').classList.add('hidden');
+  $('examResult').classList.remove('hidden');
+  let correct = 0;
+  const topicStats = {};
+  examQuestions.forEach((q,i)=> {
+    if(!topicStats[q.topic]) topicStats[q.topic] = {total:0, correct:0};
+    topicStats[q.topic].total++;
+    if(examAnswers[i] === q.answer) {
+      correct++;
+      topicStats[q.topic].correct++;
+    }
+  });
+  const score = Math.round(correct / examQuestions.length * 100);
+  const review = examQuestions.map((q,i)=>`
+    <div class="card soft">
+      <b>${i+1}. ${escapeHTML(q.q)}</b>
+      <p>Jawaban kamu: <b>${examAnswers[i]===null?'Belum dijawab':escapeHTML(q.options[examAnswers[i]])}</b></p>
+      <p>Jawaban benar: <b>${escapeHTML(q.options[q.answer])}</b></p>
+      <p>${escapeHTML(q.explain)}</p>
+    </div>
+  `).join('');
+  const analysis = Object.entries(topicStats).map(([t,v]) => {
+    const pct = Math.round(v.correct/v.total*100);
+    return `<div><b>${escapeHTML(t)}</b>: ${v.correct}/${v.total} benar (${pct}%)<div class="progress-wrap"><div class="progress-bar" style="width:${pct}%"></div></div></div>`;
+  }).join('');
+  $('examResult').innerHTML = `
+    <div class="card" style="text-align:center">
+      <p class="result-big">${score}</p>
+      <h3>${score>=80?'Sangat baik':score>=65?'Cukup baik':'Perlu belajar ulang'}</h3>
+      <p>Benar ${correct} dari ${examQuestions.length} soal.</p>
+      <div class="actions" style="justify-content:center">
+        <button class="primary" onclick="startExam()">Ulangi simulasi</button>
+        <button class="secondary" onclick="showSection('materi')">Baca materi lagi</button>
+      </div>
+    </div>
+    <div class="card"><h3>Analisis per topik</h3>${analysis}</div>
+    <div class="card"><h3>Review pembahasan soal</h3><div class="grid">${review}</div></div>
+  `;
+}
+
+function initMatching() {
+  const pairs = shuffle(DATA.matchingPairs).slice(0,10).map((p,i)=>({id:i, left:p[0], right:p[1]}));
+  const left = shuffle(pairs);
+  const right = shuffle(pairs);
+  matchState = { left:null, right:null, score:0, done:new Set(), pairs };
+  $('matchScore').textContent = '0';
+  $('matchFeedback').classList.add('hidden');
+  $('matchLeft').innerHTML = left.map(p=>`<button class="match-item" id="L${p.id}" onclick="selectMatch('left',${p.id})">${escapeHTML(p.left)}</button>`).join('');
+  $('matchRight').innerHTML = right.map(p=>`<button class="match-item" id="R${p.id}" onclick="selectMatch('right',${p.id})">${escapeHTML(p.right)}</button>`).join('');
+}
+function selectMatch(side,id) {
+  if(matchState.done.has(id)) return;
+  matchState[side] = id;
+  document.querySelectorAll(`#match${side==='left'?'Left':'Right'} .match-item`).forEach(b=>b.classList.remove('selected'));
+  $((side==='left'?'L':'R')+id).classList.add('selected');
+  if(matchState.left !== null && matchState.right !== null) checkMatch();
+}
+function checkMatch() {
+  const ok = matchState.left === matchState.right;
+  const fb = $('matchFeedback');
+  fb.classList.remove('hidden');
+  if(ok) {
+    matchState.score++;
+    matchState.done.add(matchState.left);
+    $('L'+matchState.left).classList.add('done','correct');
+    $('R'+matchState.right).classList.add('done','correct');
+    fb.innerHTML = '<b>Benar!</b> Pasangan cocok.';
+  } else {
+    $('L'+matchState.left).classList.add('wrong');
+    $('R'+matchState.right).classList.add('wrong');
+    fb.innerHTML = '<b>Belum tepat.</b> Coba pasangan lain.';
+    setTimeout(()=> {
+      document.querySelectorAll('.match-item').forEach(b=>b.classList.remove('wrong','selected'));
+    }, 600);
+  }
+  matchState.left = null; matchState.right = null;
+  $('matchScore').textContent = matchState.score;
+  if(matchState.score >= 10) fb.innerHTML = '<b>Selesai!</b> Semua pasangan benar.';
+}
+
+function updateCalcLabels() {
+  const type = $('calcType').value;
+  const l1 = $('calcLabel1'), l2 = $('calcLabel2');
+  if(type==='freq') { l1.childNodes[0].nodeValue='Jumlah getaran (n)'; l2.childNodes[0].nodeValue='Waktu (t) detik'; }
+  if(type==='period') { l1.childNodes[0].nodeValue='Waktu (t) detik'; l2.childNodes[0].nodeValue='Jumlah getaran (n)'; }
+  if(type==='wave') { l1.childNodes[0].nodeValue='Panjang gelombang λ (m)'; l2.childNodes[0].nodeValue='Frekuensi f (Hz)'; }
+  if(type==='neutron') { l1.childNodes[0].nodeValue='Nomor massa'; l2.childNodes[0].nodeValue='Nomor atom'; }
+}
+function calculate() {
+  const type = $('calcType').value, a=parseFloat($('calcA').value), b=parseFloat($('calcB').value);
+  const out = $('calcResult');
+  if(isNaN(a) || isNaN(b) || b===0) { out.classList.remove('hidden'); out.innerHTML='Masukkan angka yang benar. Nilai kedua tidak boleh 0 untuk rumus pembagian.'; return; }
+  let res='', unit='';
+  if(type==='freq') { res = a/b; unit='Hz'; out.innerHTML = `f = n/t = ${a}/${b} = <b>${res}</b> ${unit}`; }
+  if(type==='period') { res = a/b; unit='s'; out.innerHTML = `T = t/n = ${a}/${b} = <b>${res}</b> ${unit}`; }
+  if(type==='wave') { res = a*b; unit='m/s'; out.innerHTML = `v = λ×f = ${a}×${b} = <b>${res}</b> ${unit}`; }
+  if(type==='neutron') { res = a-b; unit='neutron'; out.innerHTML = `Neutron = nomor massa - nomor atom = ${a}-${b} = <b>${res}</b> ${unit}`; }
+  out.classList.remove('hidden');
+}
+function clearCalc() { $('calcA').value=''; $('calcB').value=''; $('calcResult').classList.add('hidden'); }
+
+function speak(txt) {
+  stopSpeak();
+  if(!('speechSynthesis' in window)) { alert('Browser tidak mendukung text-to-speech.'); return; }
+  const utter = new SpeechSynthesisUtterance(txt);
+  utter.lang = 'id-ID';
+  utter.rate = 0.95;
+  speechSynthesis.speak(utter);
+}
+function speakText() { speak($('ttsText').value || 'Masukkan teks terlebih dahulu.'); }
+function stopSpeak() { if('speechSynthesis' in window) speechSynthesis.cancel(); }
+
+function saveNote() {
+  localStorage.setItem('ipa8_note', $('noteArea').value);
+  $('noteStatus').classList.remove('hidden');
+  $('noteStatus').innerHTML = '<b>Tersimpan.</b> Catatan sudah disimpan di browser ini.';
+}
+function clearNote() {
+  $('noteArea').value='';
+  localStorage.removeItem('ipa8_note');
+  $('noteStatus').classList.remove('hidden');
+  $('noteStatus').innerHTML = '<b>Dihapus.</b> Catatan sudah dikosongkan.';
+}
+
+function renderChecklist() {
+  const all = [];
+  DATA.modules.forEach(m => m.sections.forEach(s => all.push({id:s.id, title:s.title})));
+  const saved = JSON.parse(localStorage.getItem('ipa8_check') || '[]');
+  $('checklist').innerHTML = all.map(x=>`
+    <label style="display:flex;gap:9px;align-items:flex-start;margin:10px 0">
+      <input type="checkbox" ${saved.includes(x.id)?'checked':''} onchange="toggleCheck('${x.id}', this.checked)">
+      <span>${escapeHTML(x.title)}</span>
+    </label>
+  `).join('');
+}
+function toggleCheck(id, checked) {
+  const saved = JSON.parse(localStorage.getItem('ipa8_check') || '[]');
+  const set = new Set(saved);
+  checked ? set.add(id) : set.delete(id);
+  localStorage.setItem('ipa8_check', JSON.stringify([...set]));
+}
+
+function init() {
+  initHome();
+  renderTopicTabs();
+  renderLessons();
+  initFlashcards();
+  initQuizTopics();
+  updateCalcLabels();
+  renderChecklist();
+  $('noteArea').value = localStorage.getItem('ipa8_note') || '';
+}
+init();
+</script>
+</body>
+</html>
